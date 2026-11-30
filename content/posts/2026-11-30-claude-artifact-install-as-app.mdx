@@ -1,0 +1,117 @@
+---
+title: "Claude 아티팩트 앱 설치하는 법 — 권한은 어디까지 허락할까"
+thumbnail: "/thumbnails/claude-artifact-install-as-app.png"
+description: "Claude(클로드) 아티팩트를 Mac·Windows 앱으로 설치하는 순서와, 알림부터 전체 접근까지 권한을 어디까지 허락할지 2026년 11월 30일 기준 Anthropic 공식 도움말로 정리했어요."
+date: "2026-11-30"
+updatedAt: "2026-11-30"
+tags: ["Claude", "Anthropic", "아티팩트", "가이드", "보안"]
+category: "by-tom"
+subcategory: "column"
+source: "original"
+sourceUrl: ""
+tldrVerdict: "설치는 메뉴 한 번이면 끝나지만 판단은 권한에서 갈려요. 전체 접근은 내가 만든 앱에만, 그것도 파일을 꼭 만져야 할 때만 켜는 게 맞다고 봐요."
+draft: false
+---
+
+Claude(클로드)가 만들어 준 아티팩트를 이제 내 컴퓨터에 앱으로 설치할 수 있어요. 저는 이 기능에서 설치 방법보다 <strong>권한을 어디까지 줄지</strong>가 더 중요하다고 봐요. 이 글을 읽으면 설치 순서와, 권한 요청 창이 떴을 때 고를 기준을 알 수 있어요.
+
+아티팩트(Artifacts)는 Claude가 대화 옆 창에 만들어 주는 작은 웹 페이지나 도구로, 타이머나 표 정리 도구나 대시보드 같은 것들이에요. 이번 기능은 이 아티팩트를 Mac과 Windows 앱으로 바꿔 줘요.
+
+저는 Codex, Claude Code, Grok을 매일 쓰는 사용자예요. 이 기능은 아직 직접 설치해 보지 않았어요. 2026년 11월 30일 기준 Anthropic 공식 도움말과 발표 글로만 정리했어요.
+
+## Claude 아티팩트를 앱으로 설치하면 뭐가 달라지나요?
+
+설치한 앱은 <strong>자기 창과 아이콘</strong>을 따로 가져요. Claude 안이 아니라 다른 앱처럼 독립된 창으로 열려요.
+
+앱이 되어도 속은 같은 아티팩트라서 나나 다른 편집자가 아티팩트를 고치면 앱도 같이 바뀌어요. 앱을 열려면 인터넷에 연결된 채로 Claude 데스크톱 앱에 로그인돼 있어야 해요.
+
+가장 큰 차이는 컴퓨터와 상호작용할 수 있다는 점이에요. 내가 허락하면 알림을 띄우고 메뉴 막대에 아이콘을 두고 파일을 읽을 수도 있어요. 브라우저의 "Dock에 추가"나 "홈 화면에 추가"는 바로가기일 뿐이라 이런 기능이 없어요.
+
+2026년 11월 기준 이 기능은 베타(시험판)예요. 요금제별 기본 상태는 이래요.
+
+| 요금제 | 기본 상태 |
+| :- | :- |
+| Free, Pro, Max, Ultra | 베타로 순차 제공 |
+| Team | 기본으로 켜짐, 전체 접근은 관리자가 켜야 함 |
+| Enterprise | 소유자가 조직 설정에서 켜야 함 |
+
+Mac과 Windows에서만 돼요. Linux, 웹, 모바일에서는 아직 쓸 수 없어요.
+
+## Claude 아티팩트 앱 설치는 어떻게 하나요?
+
+먼저 Claude for Mac이나 Claude for Windows를 <strong>6.28899.0 이상</strong>으로 올려 두세요. 그다음 순서는 이래요.
+
+1. 대화에서 원하는 앱을 설명해요. 예: "메뉴 막대에 있는 뽀모도로 타이머를 만들어 줘."
+2. Claude 데스크톱 메인 창에서 그 아티팩트를 열어요.
+3. 아티팩트 제목 메뉴를 열거나 아티팩트를 오른쪽 클릭해요.
+4. "Install as app"을 고르고 "Install"을 눌러 확인해요.
+
+공유(Share) 메뉴에서도 같은 항목을 찾을 수 있어요. 아티팩트에 설치 버튼을 직접 만들어 달라고 해도 되는데 어느 쪽이든 Claude가 설치 전에 한 번 더 확인해요.
+
+메뉴가 안 보이면 데스크톱 앱부터 업데이트하세요. Mac은 Claude 메뉴의 Check for Updates예요. Windows는 메뉴 버튼(☰) 아래 Help에서 Check for Updates를 고르면 돼요. 회사 계정이라면 소유자에게 기능이 켜져 있는지 물어보세요.
+
+설치가 안 되는 아티팩트도 있어요. Docs, Slides, Sheets처럼 템플릿으로 만든 것은 안 돼요. 예전 형식의 아티팩트와 Claude Cowork의 라이브 아티팩트도 빠져요.
+
+설치한 앱은 여기서 열어요.
+
+- Mac: 홈 폴더의 응용 프로그램(Applications) 안 Claude Apps 폴더. Spotlight로 찾아도 돼요.
+- Windows: 시작 메뉴의 Claude Apps 폴더나 바탕화면 바로가기.
+- Claude 데스크톱: File 메뉴의 Apps에서 앱을 고르고 Open.
+
+메뉴 막대나 시스템 트레이에 아이콘을 둔 앱은 창을 닫아도 계속 돌아요. Mac에서는 Cmd+Q로, Windows에서는 트레이 아이콘의 Exit로 끄면 돼요.
+
+## Claude 앱 권한은 어디까지 허락해야 하나요?
+
+이 글은 사실 이 부분 때문에 썼어요. 공식 발표 글은 권한을 세 단계로 나눠요.
+
+| 단계 | 앱이 할 수 있는 일 |
+| :- | :- |
+| 기본 | 브라우저에서 할 수 있는 일만 |
+| 앱 권한 | 알림, 전역 단축키, 다른 창 위에 띄우기, 메뉴 막대·트레이 아이콘 |
+| 전체 접근 | 프로그램 실행, 파일 읽기·수정·삭제를 매번 묻지 않고 |
+
+앱은 이 기능들을 쓰기 전에 꼭 물어봐요. 대답은 "Allow"와 "Don't allow" 둘 중 하나예요.
+
+놓치기 쉬운 부분만 추리면 이래요.
+
+- "Allow"는 <strong>그 버전의 앱에만</strong> 적용돼요. 내가 직접 고친 경우를 포함해 업데이트마다 다시 물어요.
+- "Don't allow"는 내가 바꾸기 전까지 유지돼요.
+- 앱이 다른 사이트의 코드를 불러온다면 그 부분은 새 요청 없이 바뀔 수 있어요.
+- "다른 창 위에 띄우기" 권한은 마우스 커서 위치도 읽을 수 있어요.
+- Anthropic은 설치 전에 앱을 검토하지 않아요.
+
+개인 요금제에서 전체 접근은 <strong>내가 만든 앱</strong>에만 줄 수 있어요. 도움말은 Free, Pro, Max, Ultra에서 "조직 밖"을 나 말고 모든 사람으로 정의해요. 그러니 남이 공유한 앱에는 원칙적으로 전체 접근을 줄 수 없어요.
+
+저는 권한을 고르는 기준을 <strong>"이 기능이 빠지면 앱이 쓸모없어지나"</strong>로 잡으라고 봐요. 타이머라면 알림 하나면 충분해요. 사진 이름을 날짜순으로 바꾸는 앱이라면 파일 접근이 꼭 필요해요. 그때만 전체 접근을 켜고 작업이 끝나면 다시 꺼 두는 게 안전하다고 봐요.
+
+업데이트마다 다시 묻는 건 좋은 안전장치예요. 다만 자주 고치는 앱이면 확인 창이 계속 떠서 습관처럼 누르게 될 수 있어요. 승인 한 번이 생각보다 오래 남는 문제는 [Claude Code settings.local.json 비밀번호 노출 확인](/posts/2026-11-12-claude-code-settings-local-json-secret-check) 글에서도 다뤘어요.
+
+권한을 바꾸거나 거두는 곳은 이래요.
+
+- Mac: 앱을 연 채로 메뉴 막대의 앱 이름을 누르고 Permissions.
+- Windows: 앱 제목 표시줄을 오른쪽 클릭(또는 Alt+Space)하고 Permissions.
+- Claude 데스크톱: File 메뉴의 Apps에서 앱을 고르고 Permissions.
+
+전체 접근을 끄면 앱이 다시 로드되거나 닫힐 수 있으니 작업 중인 내용부터 저장하세요. 이미 바뀐 파일은 권한을 꺼도 되돌아가지 않아요.
+
+## 자주 묻는 질문
+
+### 앱을 쓰면 Claude 사용 한도가 닳나요?
+
+네. 앱을 만드는 과정과, 앱이 Claude에 보내는 요청이 모두 요금제 사용 한도에 포함돼요. 한도가 자주 걸린다면 [Claude Max Ultra 차이](/posts/2026-11-05-claude-max-ultra-difference) 글에서 요금제별 한도를 확인해 보세요.
+
+### 앱을 지우면 아티팩트도 사라지나요?
+
+아니에요. File 메뉴의 Apps에서 Uninstall을 누르면 앱과 허락한 권한만 지워져요. 아티팩트는 그대로 남아요.
+
+### API 키나 코드 서명이 필요한가요?
+
+필요 없어요. 공식 발표 글에 따르면 앱은 내 Claude 계정을 그대로 써요. 따로 패키징하거나 서명하지 않아도 돼요.
+
+### Linux나 휴대폰에서도 설치할 수 있나요?
+
+2026년 11월 30일 기준으로는 안 돼요. 지금은 Mac과 Windows의 Claude 데스크톱 앱에서만 돼요.
+
+---
+
+참고 문서 (2026년 11월 30일 확인): [Install an artifact as an app (Claude 도움말)](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app), [Turn artifacts into Mac and Windows apps (Anthropic)](https://claude.com/resources/articles/install-as-app), [MacRumors 보도](https://www.macrumors.com/2026/11/25/claude-install-artifacts-desktop-apps/), [The Verge 보도](https://www.theverge.com/ai-artificial-intelligence/1041882/anthropic-artifact-desktop-apps-mac-windows)
