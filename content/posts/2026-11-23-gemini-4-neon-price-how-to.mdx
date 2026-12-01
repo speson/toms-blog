@@ -3,7 +3,7 @@ title: "Gemini 4 Neon 가격과 쓰는 법 — Claude·Codex 쓰는 개발자가
 thumbnail: "/thumbnails/gemini-4-neon-price-how-to.png"
 description: "구글이 새로 낸 제미나이(Gemini) 4 Neon의 API 가격을 Claude Opus 5.5, GPT-6.2 Sol과 비교했어요. 어떤 요금제와 도구에서 쓸 수 있는지, Gemini CLI에 안 보이는 이유도 2026년 11월 23일 기준 공식 문서로 정리했어요."
 date: "2026-11-23"
-updatedAt: "2026-11-26"
+updatedAt: "2026-12-01"
 tags: ["Gemini", "Google", "Antigravity", "가이드", "가격"]
 category: "by-tom"
 subcategory: "column"
@@ -34,7 +34,9 @@ Claude와 Codex 쪽 비슷한 모델과 나란히 놓으면 이래요 (2026년 1
 
 캐시 입력은 같은 앞부분 프롬프트를 다시 보낼 때 받는 할인이에요. Neon은 이 할인이 <strong>자동으로만</strong> 붙어요. 직접 캐시를 만드는 방식(explicit caching)은 지원하지 않아요. 기존 Gemini 코드에 `cachedContents`를 쓰고 있었다면 지워야 해요.
 
-하나 더 알아 둘 일정이 있어요. 위 모델인 Gemini 4 Carbon은 11월 30일까지만 할인가예요. 12월 1일부터는 Opus 5.5와 같은 $4 / $20이 돼요. 그래서 12월부터는 Neon이 Carbon보다 25% 싸져요. 저는 Carbon을 API로 쓰고 있다면 지금 Neon으로 시험해 볼 때라고 봐요.
+위 모델인 Gemini 4 Carbon은 가격이 바뀌었어요. 11월 30일로 할인가가 끝나고 12월 1일부터 정가인 $4 / $20이 적용돼요. Opus 5.5와 같은 가격이에요. 그래서 이제 Neon이 Carbon보다 25% 싸요. 저는 Carbon을 API로 쓰고 있다면 Neon으로 먼저 시험해 볼 때라고 봐요.
+
+Carbon, Hydrogen까지 셋 중 무엇을 고를지는 [Gemini 4 비교](/posts/2026-12-01-gemini-4-carbon-hydrogen-neon-comparison) 글에 따로 정리했어요. 이 글은 Neon의 가격과 쓰는 법에 집중할게요.
 
 ## Gemini 4 Neon은 어디서 쓸 수 있나요?
 
@@ -76,7 +78,7 @@ agy --model gemini-4-neon-xhigh
 - <strong>PDF, 표, 음성처럼 섞인 자료</strong>를 한 번에 넣어야 할 때예요. 구글은 Neon이 한 번에 동영상과 음성, 스프레드시트까지 함께 읽는다고 밝혔어요.
 - <strong>Google AI Pro를 이미 구독하고 있을 때</strong>예요. 추가 비용 없이 Gemini 앱이나 안티그래비티에서 바로 써 볼 수 있어요.
 
-API로 쓸 때는 가격표만 보면 안 돼요. 같은 일을 끝내는 데 토큰을 얼마나 쓰는지가 실제 비용을 정해요. Neon은 Sol보다 토큰당 1.5배 비싸서, 같은 일을 약 3분의 1 적은 토큰으로 끝내야 비용이 같아져요. Sol과 비교하는 기준은 [GPT-6.2 Astra Sol 차이](/posts/2026-11-19-gpt-6-2-astra-sol-difference) 글에 정리해 뒀어요. Sol을 API로 싸게 쓰는 방법은 [OpenAI API flex 오류 해결](/posts/2026-11-26-openai-api-flex-background-discount) 글에 정리해 뒀어요. 월 구독으로 쓰는 Claude 쪽 기준은 [Claude Max Ultra 차이](/posts/2026-11-05-claude-max-ultra-difference)를 보세요.
+API로 쓸 때는 가격표만 보면 안 돼요. 같은 일을 끝내는 데 토큰을 얼마나 쓰는지가 실제 비용을 정해요. Neon은 Sol보다 토큰당 1.5배 비싸서, 같은 일을 약 3분의 1 적은 토큰으로 끝내야 비용이 같아져요. Sol과 비교하는 기준은 [GPT-6.2 Astra Sol 차이](/posts/2026-11-19-gpt-6-2-astra-sol-difference) 글에 정리해 뒀어요. Sol을 API로 싸게 쓰는 방법은 [OpenAI API flex 오류 해결](/posts/2026-11-26-openai-api-flex-background-discount) 글에 정리해 뒀어요.
 
 ## 자주 묻는 질문
 
@@ -86,7 +88,7 @@ API로 쓸 때는 가격표만 보면 안 돼요. 같은 일을 끝내는 데 �
 
 ### Neon과 Carbon, Hydrogen은 어떻게 다른가요?
 
-구글 설명으로는 Carbon이 가장 어려운 긴 작업용, Hydrogen이 빠른 일상 작업용이에요. Neon은 그 사이에서 어려운 일을 자주 돌릴 때 쓰라고 나온 모델이에요. 구글 문서는 일상 코딩 기본값으로 여전히 Hydrogen을 권해요.
+구글 설명으로는 Carbon이 가장 어려운 긴 작업용, Hydrogen이 빠른 일상 작업용이에요. Neon은 그 사이 모델이에요. 가격과 용도별 선택 기준은 위에서 소개한 Gemini 4 비교 글에 정리해 뒀어요.
 
 ### Claude Code나 Codex 안에서 Neon을 고를 수 있나요?
 
@@ -98,4 +100,4 @@ Gemini 4 모델을 쓰고 있었다면 모델 ID만 바꾸면 돼요. Gemini 3 �
 
 ---
 
-참고 문서 (2026년 11월 23일 확인): [Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), [What's new in Gemini 4 Neon](https://aistudio.google.com/docs/whats-new-gemini-4-neon), [Gemini Developer API pricing](https://aistudio.google.com/docs/pricing), [Choose a model | Google Antigravity Docs](https://antigravity.google/docs/models/), [Gemini CLI 저장소](https://github.com/google-gemini/gemini-cli), [Claude 가격](https://platform.claude.com/docs/en/about-claude/pricing), [VentureBeat 비교 기사](https://venturebeat.com/technology/google-launches-gemini-4-neon-with-opus-5-5-level-coding-performance-at-25-lower-api-token-prices)
+참고 문서 (2026년 11월 23일 확인, Carbon 가격은 12월 1일 재확인): [Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), [What's new in Gemini 4 Neon](https://aistudio.google.com/docs/whats-new-gemini-4-neon), [Gemini Developer API pricing](https://aistudio.google.com/docs/pricing), [Choose a model | Google Antigravity Docs](https://antigravity.google/docs/models/), [Gemini CLI 저장소](https://github.com/google-gemini/gemini-cli), [Claude 가격](https://platform.claude.com/docs/en/about-claude/pricing), [VentureBeat 비교 기사](https://venturebeat.com/technology/google-launches-gemini-4-neon-with-opus-5-5-level-coding-performance-at-25-lower-api-token-prices)
