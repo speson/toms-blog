@@ -1,0 +1,120 @@
+---
+title: "Gemini 4 비교 — Carbon·Hydrogen·Neon 차이와 어떤 모델을 고를까"
+thumbnail: "/thumbnails/gemini-4-carbon-hydrogen-neon-comparison.png"
+description: "제미나이(Gemini) 4의 Carbon, Hydrogen, Neon이 무엇이 다른지 가격, 속도, 생각 수준, 무료 사용 여부로 나란히 비교했어요. 12월 1일부터 오른 Carbon 가격과 일에 따라 모델을 고르는 기준까지 2026년 12월 1일 기준 구글 공식 문서로 정리했어요."
+date: "2026-12-01"
+updatedAt: "2026-12-01"
+tags: ["Gemini", "Google", "가이드", "가격", "비교"]
+category: "by-tom"
+subcategory: "column"
+source: "original"
+sourceUrl: ""
+tldrVerdict: "API 기본값은 Hydrogen에 두고, 막히는 일만 Neon, 오래 맡길 일만 Carbon으로 올리는 게 맞다고 봐요. 오늘부터 Carbon이 Neon보다 비싸져서 습관처럼 고르면 손해예요."
+draft: false
+---
+
+구글의 제미나이 4(Gemini 4)에는 이제 이름이 비슷한 모델이 셋이나 있어요. 저는 셋 중 하나를 고르는 문제라기보다 <strong>일의 길이에 맞춰 나눠 쓰는 문제</strong>라고 봐요. 이 글을 읽으면 Carbon, Hydrogen, Neon의 차이와 내 작업에 맞는 모델을 고르는 기준을 알 수 있어요.
+
+이 글은 2026년 12월 1일 기준 구글 공식 블로그와 Gemini API 문서를 모아 정리했어요. 세 모델을 같은 작업으로 직접 비교해 보지는 않았어요. 성능 이야기는 구글이 발표한 내용이에요.
+
+## Gemini 4 Carbon, Hydrogen, Neon은 무엇이 다른가요?
+
+한 줄씩 줄이면 이래요. Hydrogen은 빠른 일상 작업용, Neon은 어려운 일을 자주 돌리는 용도, Carbon은 가장 어렵고 오래 걸리는 작업용이에요.
+
+| 모델 | 구글이 말하는 용도 | 속도 | 일반 공개 |
+| :- | :- | :- | :- |
+| Gemini 4 Hydrogen | 일상 코딩, 빠른 에이전트 작업 | 빠름 | 11월 12일 |
+| Gemini 4 Neon | 여러 파일 리팩터링, 저장소 단위 디버깅 | 중간 | 11월 18일 |
+| Gemini 4 Carbon | 몇 시간짜리 작업, 깊은 연구, 보안 점검 | 느림(신중) | 11월 10일 |
+
+Carbon은 10월 28일에 먼저 발표됐어요. 처음에는 구글의 보안 방어자 프로그램(Fairwind) 참가자에게만 열렸어요. 11월 10일에 유료 API 개발자와 Google AI Ultra 구독자에게 풀렸어요.
+
+세 모델의 공통점도 있어요. 모두 100만 토큰 컨텍스트(context, 한 번에 넣을 수 있는 입력 길이)를 써요. 텍스트, 이미지, 음성, 영상, PDF를 모두 받아요. 요청 형식도 같아서 모델 이름만 바꿔 끼울 수 있어요.
+
+세 모델은 <strong>생각 수준</strong>에서 가장 크게 갈려요. 생각 수준(thinking level)은 모델이 답하기 전에 얼마나 오래 추론할지 정하는 값이에요.
+
+| 모델 | 고를 수 있는 생각 수준 | 기본값 |
+| :- | :- | :- |
+| Hydrogen | low, medium, high, xhigh | high |
+| Neon | low, medium, high, xhigh | high |
+| Carbon | low, medium, high | medium |
+
+Carbon은 기본값이 medium인데도 한 번에 쓰는 생각 토큰이 가장 많아요. 구글은 Carbon이 가설을 세우고 테스트로 확인하는 데 토큰을 더 쓰도록 만들었다고 설명해요.
+
+## Gemini 4 모델별 가격은 얼마인가요?
+
+Gemini API 유료 등급 기준으로 100만 토큰당 가격이에요 (2026년 12월 1일 기준).
+
+| 모델 | 입력 | 출력 | 캐시 입력 | 무료 등급 |
+| :- | :- | :- | :- | :- |
+| Hydrogen | $1.50 | $7.50 | $0.075 | 있음 |
+| Neon | $3.00 | $15.00 | $0.15 | 없음 |
+| Carbon | $4.00 | $20.00 | $0.20 | 없음 |
+
+출력 가격에는 생각 토큰도 들어가요. 캐시 입력은 같은 앞부분 프롬프트를 다시 보낼 때 받는 할인이에요. 세 모델 모두 자동 캐시만 되고 직접 캐시를 만드는 방식은 지원하지 않아요.
+
+<strong>Carbon 가격은 오늘부터 올랐어요.</strong> 11월 30일까지는 입력 $2, 출력 $10의 출시 할인가였어요. 12월 1일부터 위 표의 $4 / $20이 적용돼요. 그래서 이제는 Neon이 Carbon보다 토큰당 25% 싸요.
+
+Hydrogen은 무료 등급에서도 쓸 수 있어요. 다만 무료 등급에서 보낸 내용은 구글 제품 개선에 쓰일 수 있어요. 유료 등급은 쓰이지 않아요. 회사 코드를 넣는다면 이 차이를 먼저 보세요.
+
+구독 앱에서 쓸 수 있는 범위도 달라요.
+
+| 어디서 | Hydrogen | Neon | Carbon |
+| :- | :- | :- | :- |
+| Gemini 앱 | 모든 사용자 | Google AI Pro·Ultra | Google AI Ultra |
+| 안티그래비티(Antigravity) | 유료 Pro·Ultra | 유료 Pro·Ultra | Ultra |
+| Google AI Studio | 모든 요금제 무료 | Pro·Ultra 또는 유료 API | Ultra 또는 유료 API |
+
+Neon의 가격과 안티그래비티에서 쓰는 법은 [Gemini 4 Neon 가격과 쓰는 법](/posts/2026-11-23-gemini-4-neon-price-how-to)에 따로 정리해 뒀어요.
+
+## 내 작업에는 어떤 Gemini 4 모델을 고르면 되나요?
+
+구글 문서의 모델 선택 안내를 일 종류별로 옮겨 봤어요.
+
+| 이런 일이라면 | 추천 모델 |
+| :- | :- |
+| 웹 앱 수정, 반복 코드 편집, 문서 처리 파이프라인 | Hydrogen |
+| 여러 파일 리팩터링, 사람이 기다리는 어려운 디버깅 | Neon |
+| 몇 시간 돌리는 백그라운드 작업, 깊은 연구, 보안 점검 | Carbon |
+
+저는 순서를 이렇게 두는 게 맞다고 봐요.
+
+1. <strong>기본은 Hydrogen</strong>으로 시작해요. 무료 등급이 있고 가장 싸요.
+2. Hydrogen이 high나 xhigh에서도 막히면 <strong>Neon</strong>으로 올려요.
+3. Neon도 막히거나 몇 시간 맡겨 둘 일이면 <strong>Carbon</strong>을 써요.
+
+구글도 비슷한 흐름을 권해요. 모델을 바꾸기 전에 먼저 생각 수준부터 조절하라고 해요. 또 Carbon이나 Neon에게 설계를 맡기고 Hydrogen에게 구현과 테스트를 넘기는 조합을 예시로 들어요. 앞 대화를 이어받는 `previous_interaction_id`를 넘기면 모델을 바꿔도 맥락이 이어져요.
+
+비용도 이 순서를 뒷받침해요. 구글 발표에 따르면 Neon은 기본 생각 수준에서 Carbon보다 작업당 비용이 32% 낮았어요. 이 숫자는 구글이 밝힌 값이고 제가 직접 잰 값은 아니에요.
+
+Gemini 3에서 옮기는 경우라면 구글이 권하는 대상이 정해져 있어요.
+
+| 지금 쓰는 모델 | 구글이 권하는 대상 |
+| :- | :- |
+| Gemini 3.8 Flash, 3.6 Flash, 3 Flash Preview | Hydrogen |
+| Gemini 3.1 Pro Preview | Neon (가장 어려운 일은 Carbon) |
+| Gemini 3.1 Flash-Lite | Gemini 3.5 Flash-Lite |
+
+가볍고 싼 일은 Gemini 4가 아니라 Flash-Lite 쪽이 맞아요. 3.1 Flash-Lite가 어떤 모델이었는지는 [Gemini 3.1 Flash-Lite](/posts/2026-03-05-gemini-3-1-flash-lite) 글에 있어요. 에이전트 작업으로 방향을 튼 3.5 세대는 [Gemini 3.5 출시](/posts/2026-05-20-gemini-3-5-frontier) 글에 정리해 뒀어요.
+
+## 자주 묻는 질문
+
+### Gemini 4 중 무료로 쓸 수 있는 모델은 뭔가요?
+
+2026년 12월 1일 기준으로 API 무료 등급에서는 Hydrogen만 돼요. Gemini 앱에서도 Hydrogen은 모든 사용자에게 열려 있어요.
+
+### Gemini 4 Argon은 뭔가요?
+
+9월 30일에 보안 방어자에게 먼저 공개된 Gemini 4의 첫 모델이에요. 지금 API 가격표에는 Carbon과 같은 $4 / $20으로 올라 있어요. 구글의 모델 선택 안내는 Carbon, Neon, Hydrogen 셋을 중심으로 비교해요.
+
+### Carbon 출시 할인가는 끝났나요?
+
+네. 11월 30일까지였고 12월 1일부터 입력 $4, 출력 $20이에요. Carbon을 API로 쓰고 있었다면 Neon으로 바꿔 시험해 볼 만해요.
+
+### 세 모델을 한 앱에서 섞어 써도 되나요?
+
+돼요. 요청 형식과 도구가 같아서 단계마다 모델 이름만 바꾸면 돼요.
+
+---
+
+참고 문서 (2026년 12월 1일 확인): [Gemini 4 Carbon is now available](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/), [Introducing Gemini 4 Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/), [Introducing Gemini 4 Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/), [Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), [Gemini Developer API pricing](https://aistudio.google.com/docs/pricing), [Choosing a model](https://aistudio.google.com/docs/choosing-a-model), [Gemini models](https://aistudio.google.com/docs/models), [Gemini API release notes](https://aistudio.google.com/docs/changelog)
