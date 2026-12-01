@@ -1,9 +1,9 @@
 ---
-title: "Codex 크레딧 구매하는 법과 가격 — Plus·Pro 사용 한도를 넘었을 때"
+title: "Codex 크레딧 가격과 싸게 사는 법 — 500 크레딧은 어느 정도, 환불은 될까"
 thumbnail: "/thumbnails/codex-credits-plus-pro-billing.png"
-description: "코덱스(Codex) 사용 한도에 걸린 Plus·Pro 사용자를 위해 크레딧 사는 위치, 1크레딧 가격, 모델별 차감량, 자동 충전·환불·유효 기간, Pro 업그레이드와의 비교를 2026년 10월 공식 문서 기준으로 정리했어요."
+description: "코덱스(Codex) 크레딧 1개 가격, 500 크레딧이면 어느 정도 쓰는지, 싸게 사는 법과 환불 조건을 정리했어요. 사는 위치, 모델별 차감량, 자동 충전·유효 기간, Pro 업그레이드와의 비교까지 OpenAI 공식 문서 기준이고, 크레딧 가격·환불 부분은 2026년 12월 1일에 다시 확인했어요."
 date: "2026-10-05"
-updatedAt: "2026-11-02"
+updatedAt: "2026-12-01"
 tags: ["Codex", "OpenAI", "ChatGPT", "가이드"]
 category: "by-tom"
 subcategory: "column"
@@ -42,10 +42,12 @@ OpenAI는 구매 금액과 가격이 <strong>계정·지역·요금제에 따라
 
 크레딧은 메시지 수가 아니라 <strong>토큰 양</strong>으로 빠져요. 토큰은 AI가 읽고 쓰는 글자 조각이에요. 프롬프트, 파일, 대화 기록, 도구 결과, 답변이 전부 토큰이에요.
 
-자주 쓰는 모델의 차감량은 이래요 (Standard 속도, 2026년 10월 [Codex 요금 문서](https://learn.chatgpt.com/codex/pricing) 기준).
+자주 쓰는 모델의 차감량은 이래요 (Standard 속도, 2026년 12월 1일 [Codex 요금 문서](https://learn.chatgpt.com/codex/pricing) 기준).
 
 | 100만 토큰당 | 입력 | 캐시된 입력 | 출력 |
 | --- | --- | --- | --- |
+| GPT-6.2 Astra | 200 | 10 | 1,000 |
+| GPT-6.2 Sol | 50 | 2.5 | 250 |
 | GPT-6 Astra | 250 | 25 | 1,250 |
 | GPT-6.1 Sol | 50 | 2.5 | 250 |
 | GPT-6 Luna | 2.5 | 0.25 | 12.5 |
@@ -58,16 +60,22 @@ OpenAI는 구매 금액과 가격이 <strong>계정·지역·요금제에 따라
 | --- | --- | --- |
 | GPT-6 Luna | 약 0.5 | 약 $0.02 |
 | GPT-6.1 Sol | 약 8.6 | 약 $0.34 |
+| GPT-6.2 Sol | 약 8.6 | 약 $0.34 |
+| GPT-6.2 Astra | 약 34.4 | 약 $1.38 |
 | GPT-6 Astra | 약 46 | 약 $1.84 |
 
-같은 작업인데 Astra는 Sol의 5배쯤 들어요. 그래서 크레딧이 빨리 사라진다면 기본 모델부터 확인하는 게 맞아요. 기본 모델은 `~/.codex/config.toml`의 `model` 키로 바꿔요. 위치와 예시는 [config.toml 가이드](/posts/2026-09-28-codex-config-toml-guide)에 있어요.
+같은 작업인데 GPT-6 Astra는 Sol의 5배쯤 들어요. 새로 나온 GPT-6.2 Astra도 Sol의 4배쯤이에요. 그래서 크레딧이 빨리 사라진다면 기본 모델부터 확인하는 게 맞아요. 기본 모델은 `~/.codex/config.toml`의 `model` 키로 바꿔요. 위치와 예시는 [config.toml 가이드](/posts/2026-09-28-codex-config-toml-guide)에 있어요.
 
 속도 모드도 크레딧을 키워요. 포함 사용량과 크레딧에 붙는 배수가 서로 달라요.
 
 | 속도 모드 | 포함 사용량 | 구매한 크레딧 |
 | --- | --- | --- |
-| Fast | 2.5배 | 2배 |
-| GPT-6 Astra Ultrafast | 8배 | 6배 |
+| GPT-6.2 Fast | 2배 | 2배 |
+| GPT-6.1·GPT-6 Fast | 2.5배 | 2배 |
+| GPT-6.2 Ultrafast | 6배 | 3배 (프로모션) |
+| GPT-6 Astra·GPT-6.1 Sol Ultrafast | 8배 | 6배 |
+
+GPT-6.2 Ultrafast의 크레딧 3배는 한시 프로모션이에요. 끝나면 6배로 돌아가요.
 
 이미지 생성도 같은 사용량에서 빠지고, 비슷한 작업보다 평균 3~5배 빨리 줄어요. 포함 사용량을 다 쓴 뒤에는 이미지도 크레딧에서 빠져요.
 
@@ -77,11 +85,11 @@ OpenAI는 구매 금액과 가격이 <strong>계정·지역·요금제에 따라
 
 | 요금제 | 포함 크레딧 | 공개된 기준 |
 | --- | --- | --- |
-| Plus ($20) | 없음 (포함 사용량으로 제공) | GPT-6.1 Sol 기준 5시간에 로컬 메시지 15~160개 추정 |
+| Plus ($20) | 없음 (포함 사용량으로 제공) | GPT-6.2 Sol 기준 5시간에 로컬 메시지 17~180개 추정 |
 | Pro ($100·$200·$500) | 없음 (포함 사용량으로 제공) | 5시간 한도 현재 없음, 주간 한도 수치는 미공개 |
 | 추가 구매 크레딧 | 산 만큼 | 구매 단위·가격은 계정·지역마다 다름 |
 
-(2026년 11월 2일 [Codex 요금 문서](https://learn.chatgpt.com/codex/pricing) 확인)
+(2026년 12월 1일 [Codex 요금 문서](https://learn.chatgpt.com/codex/pricing) 확인)
 
 그럼 500크레딧은 어느 정도일까요? OpenAI가 직접 밝힌 작업 예시로 계산하면 이래요.
 
@@ -91,7 +99,7 @@ OpenAI는 구매 금액과 가격이 <strong>계정·지역·요금제에 따라
 | ChatGPT for Excel 메시지 | 5~20 | 약 25~100회 |
 | ChatGPT for PowerPoint 메시지 | 10~50 | 약 10~50회 |
 
-GPT-5.6 Sol 예시는 [Codex 요금 문서](https://learn.chatgpt.com/codex/pricing), Excel·PowerPoint 예시는 [크레딧 FAQ](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-plus-pro)에 나와요. 위에서 직접 계산한 GPT-6.1 Sol 작업(약 8.6크레딧)이면 500크레딧으로 50번쯤 돌릴 수 있어요. 같은 작업을 GPT-6 Astra로 하면 10번 정도예요.
+GPT-5.6 Sol 예시는 [Codex 요금 문서](https://learn.chatgpt.com/codex/pricing), Excel·PowerPoint 예시는 [크레딧 FAQ](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-plus-pro)에 나와요. GPT-5.6 Sol은 Codex에서 12월 23일 은퇴할 예정이라, 이 예시는 참고만 하세요. 위에서 직접 계산한 GPT-6.2 Sol 작업(약 8.6크레딧)이면 500크레딧으로 50번쯤 돌릴 수 있어요. 같은 작업을 GPT-6.2 Astra로 하면 14번 정도예요. GPT-6 Astra로 하면 10번 정도예요.
 
 금액으로는 학생 약관의 "2,500크레딧 = $100" 비율을 쓰면 500크레딧은 약 $20이에요. 다만 이건 일반 구매 가격으로 공개된 숫자가 아니라서, 실제 가격은 결제 화면에서 확인하세요. Fast 모드를 켜면 구매한 크레딧이 2배로 빠지니 횟수도 절반으로 줄어요.
 
@@ -106,7 +114,7 @@ GPT-5.6 Sol 예시는 [Codex 요금 문서](https://learn.chatgpt.com/codex/pric
 | Pro 200 | $200 | 현재 없음 | Pro 100보다 많음 |
 | Pro 500 | $500 | 현재 없음 | Astra Ultrafast 포함 |
 
-Plus의 5시간 한도는 추정치로 공개돼요. GPT-6.1 Sol 기준 로컬 메시지 15~160개 정도예요. 작업 크기에 따라 폭이 크고, 고정 한도는 아니에요.
+Plus의 5시간 한도는 추정치로 공개돼요. GPT-6.2 Sol 기준 로컬 메시지 17~180개, GPT-6.2 Astra 기준 6~50개 정도예요. 작업 크기에 따라 폭이 크고, 고정 한도는 아니에요.
 
 저는 판단 기준을 "한 달에 크레딧을 얼마나 사게 되나"로 두는 게 가장 단순하다고 봐요. Plus와 Pro 100의 차이는 월 $80이에요. 위 환산으로 약 2,000크레딧이에요. 매달 이 정도를 꾸준히 사고 있다면 Pro 100이 더 나을 가능성이 커요. Pro는 5시간 한도도 현재 없어서 작업이 덜 끊겨요.
 
@@ -114,19 +122,39 @@ Plus의 5시간 한도는 추정치로 공개돼요. GPT-6.1 Sol 기준 로컬 �
 
 Pro 안에서 고를 때도 기준은 비슷해요. Pro 500의 차이는 Astra Ultrafast예요. Pro 100이나 200에서 크레딧을 사도 Ultrafast는 열리지 않아요 ([Pro 요금제 안내](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)). 속도가 필요 없다면 Pro 500까지 갈 이유는 적어요.
 
-Pro 200을 쓰는 중이라면 바뀐 점이 하나 있어요. 예정돼 있던 10월 29일 이후 사용량 축소는 <strong>10월 29일에 취소됐어요</strong> (2026년 11월 기준). 요금은 $200 그대로예요. 12월부터는 ChatGPT 대화와 Codex가 한도를 함께 쓰는데, 자세한 내용은 [ChatGPT·Codex 사용량 한도 통합](/posts/2026-11-02-chatgpt-codex-shared-usage-limit)에 정리해 뒀어요.
+Pro 200을 쓰는 중이라면 바뀐 점이 하나 있어요. 예정돼 있던 10월 29일 이후 사용량 축소는 <strong>10월 29일에 취소됐어요</strong> (2026년 11월 기준). 요금은 $200 그대로예요. 12월부터 ChatGPT 대화와 Codex가 한도를 함께 쓰기 시작해요. 정확한 적용 날짜는 12월 1일 기준 아직 발표되지 않았어요. 자세한 내용은 [ChatGPT·Codex 사용량 한도 통합](/posts/2026-11-02-chatgpt-codex-shared-usage-limit)에 정리해 뒀어요.
 
 자동 충전(automatic reload)은 켜기 전에 한도부터 정하세요. 잔액이 최소값 아래로 떨어지면 목표 잔액까지 등록된 카드로 자동 결제돼요. 월 최대 결제액을 정할 수 있으니 처음부터 걸어 두는 게 좋아요. 이 최대액은 자동 충전에만 적용되고 직접 사는 건 막지 않아요.
+
+## Codex 크레딧을 싸게 사는 법이 있나요?
+
+OpenAI 문서는 크레딧 구매 가격과 할인이 <strong>요금제나 계약에 따라 다르다</strong>고만 적어요. 일반 개인 사용자용 할인 코드나 묶음 할인은 공식 문서에서 찾지 못했어요 (2026년 12월 1일 확인). 공식 문서로 확인되는 방법만 적을게요.
+
+| 방법 | 대상 | 공식 문서 내용 |
+| :- | :- | :- |
+| 학생 무료 크레딧 | 미국·캐나다 대학생 | 학생 인증 시 2,500크레딧($100 상당) 1회 지급 |
+| 친구 초대 | 대상 개인 요금제 | Codex 앱 프로필 메뉴의 Invite a friend, 보상은 초대 화면에 표시 |
+| 기프트 카드 잔액 | 웹 결제 | 대상 1회 구매에 ChatGPT 지갑 잔액을 쓸 수 있음 |
+
+기프트 카드 잔액은 할인이 아니라 결제 수단이에요. 결제 화면에 지갑 금액이 적용됐다고 나와야 실제로 쓰여요. 친구 초대 보상의 크기는 공식 문서에 숫자로 나와 있지 않아요.
+
+1크레딧의 가격은 공식 표 두 개로 맞춰 볼 수 있어요. GPT-6.2 Sol은 100만 입력 토큰당 50크레딧이에요. 같은 모델을 달러로 결제하면 100만 입력 토큰당 $2예요. 제가 나눠 보면 1크레딧은 약 $0.04이고 학생 약관의 비율과 같아요.
+
+사는 값을 깎기 어렵다면 <strong>덜 쓰는 쪽</strong>이 더 확실해요.
+
+- 빠른 모드(Fast)를 꺼요. 구매한 크레딧이 2배로 빠져요.
+- 가벼운 일은 작은 모델로 돌려요. GPT-6.1 Terra는 Sol의 절반, GPT-6 Luna는 20분의 1 크레딧이에요. 쓸 수 있는 모델은 요금제마다 달라요.
+- MCP 서버와 AGENTS.md를 줄여요. 매 요청에 붙는 맥락이 줄어요.
 
 ## 자주 묻는 질문
 
 ### Codex 크레딧은 환불되나요?
 
-기본적으로 환불되지 않아요. 확인된 결제 오류, 무단 사용, OpenAI 서비스 장애 같은 예외만 지원팀이 검토해요.
+기본적으로 환불되지 않아요. 법이나 계약이 요구하거나 승인된 예외일 때만 돼요. 쓰지 않은 크레딧은 확인된 결제 오류, 무단 사용, OpenAI 서비스 장애, 잘못된 계정 제한일 때 환불 대상이 될 수 있어요. 예외라고 생각되면 OpenAI 지원팀에 검토를 요청하세요.
 
 ### 크레딧은 언제 만료되나요?
 
-구매 후 12개월이에요. 그 뒤 남은 크레딧은 이월되지 않고 사라져요. 다른 계정에 넘기거나 선물할 수도 없어요.
+구매 후 12개월이에요. 일본에서 2026년 11월 13일 이후 산 크레딧은 180일이에요. 그 뒤 남은 크레딧은 이월되지 않고 사라져요. 다른 계정에 넘기거나 선물할 수도 없어요.
 
 ### 크레딧을 샀는데 잔액이 마이너스이거나 바로 줄었어요.
 
@@ -138,4 +166,4 @@ Pro 200을 쓰는 중이라면 바뀐 점이 하나 있어요. 예정돼 있던 
 
 ---
 
-참고 문서 (2026년 11월 2일 확인): [Codex 요금·한도](https://learn.chatgpt.com/codex/pricing), [개인 요금제 크레딧 FAQ](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-plus-pro), [Codex rate card](https://help.openai.com/en/articles/20001106-codex-rate-card), [About ChatGPT Pro tiers](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers), [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-codex-agent-faq), [Codex credits for Students 약관](https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service)
+참고 문서 (2026년 11월 2일 확인, 크레딧 구매·환불·유효 기간은 2026년 12월 1일 재확인): [Codex 요금·한도](https://learn.chatgpt.com/codex/pricing), [개인 요금제 크레딧 FAQ](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-plus-pro), [Codex rate card](https://help.openai.com/en/articles/20001106-codex-rate-card), [About ChatGPT Pro tiers](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers), [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-codex-agent-faq), [Codex credits for Students 약관](https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service)
