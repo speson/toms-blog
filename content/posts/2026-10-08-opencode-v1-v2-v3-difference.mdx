@@ -1,9 +1,9 @@
 ---
 title: "OpenCode 1과 2 차이와 업그레이드하는 법 — 'OpenCode 3'의 정체까지"
 thumbnail: "/thumbnails/opencode-v1-v2-v3-difference.png"
-description: "오픈소스 코딩 에이전트 OpenCode 1과 2의 차이, 2로 넘어가면 사라지는 기능, 설치와 버전 확인 방법, 검색에 자주 보이는 'OpenCode 3'의 정체를 2026년 10월 공식 문서 기준으로 정리했어요."
+description: "오픈소스 코딩 에이전트 OpenCode 1과 2의 차이, 2로 넘어가면 사라지는 기능, 설치와 버전 확인 방법, 검색에 자주 보이는 'OpenCode 3'의 정체를 2026년 12월 공식 문서와 릴리스 노트 기준으로 정리했어요."
 date: "2026-10-08"
-updatedAt: "2026-10-08"
+updatedAt: "2026-12-01"
 tags: ["OpenCode", "개발도구", "오픈소스", "가이드"]
 category: "by-tom"
 subcategory: "column"
@@ -13,19 +13,19 @@ tldrVerdict: "새로 시작한다면 OpenCode 2를 쓰고, V1 플러그인에 �
 draft: false
 ---
 
-오픈소스 코딩 에이전트 오픈코드(OpenCode)가 내부를 처음부터 다시 쓴 버전 2를 9월에 정식 출시했어요. 저는 명령어는 그대로인데 플러그인과 일부 기능이 바뀌어서, 무작정 올리면 곤란해지는 사람이 꽤 있을 거라고 봐요. 이 글에서는 1과 2의 차이, 올려도 되는 경우와 아닌 경우, 설치 방법, 그리고 'OpenCode 3'의 정체를 2026년 10월 공식 문서 기준으로 정리해요.
+오픈소스 코딩 에이전트 오픈코드(OpenCode)가 내부를 처음부터 다시 쓴 버전 2를 9월에 정식 출시했어요. 저는 명령어는 그대로인데 플러그인과 일부 기능이 바뀌어서, 무작정 올리면 곤란해지는 사람이 꽤 있을 거라고 봐요. 이 글에서는 1과 2의 차이, 올려도 되는 경우와 아닌 경우, 설치 방법, 그리고 'OpenCode 3'의 정체를 2026년 12월 1일 공식 문서와 릴리스 노트 기준으로 정리해요.
 
 OpenCode가 처음이라면 [OpenCode 소개 글](/posts/2026-01-24-opencode-introduction)부터 보면 좋아요.
 
 ## OpenCode 3은 나왔나요?
 
-아니요. 2026년 10월 8일 기준으로 공식 OpenCode 3은 없어요. 공식 npm 패키지 `@opencode/cli`에도 3으로 시작하는 버전은 없고, 최신은 2.0.25예요.
+아니요. 2026년 12월 1일 기준으로도 공식 OpenCode 3은 없어요. 공식 npm 패키지 `@opencode/cli`에도 3으로 시작하는 버전은 없어요. 최신은 한국 시간 11월 30일에 나온 2.4.3이에요.
 
 "OpenCode v3"로 검색하면 나오는 건 대부분 다른 프로젝트예요.
 
 | 검색에 보이는 이름 | 실제 정체 |
 | --- | --- |
-| Oh My OpenCode v3 | OpenCode용 확장 플러그인의 3번째 메이저 버전 (2026년 1월). 지금은 oh-my-openagent로 이름이 바뀌어 v5까지 나왔어요 |
+| Oh My OpenCode v3 | OpenCode용 확장 플러그인의 3번째 메이저 버전 (2026년 1월). 지금은 oh-my-openagent로 이름이 바뀌어 v5.1대까지 나왔어요 |
 | PAI-Opencode 3.0 | OpenCode 위에 개인 AI 환경을 얹은 커뮤니티 프로젝트 |
 | npm `opencode2` 패키지 | 다른 개발자가 만든 파생판이에요. 공식 V2 패키지는 `@opencode/cli`예요 |
 
@@ -37,7 +37,7 @@ Oh My OpenCode v3에서 무엇이 바뀌었는지는 [Oh My OpenCode v3.0~v3.5 �
 
 | 구분 | OpenCode 1 | OpenCode 2 |
 | --- | --- | --- |
-| 최신 버전 (10월 8일) | 1.18.35 | 2.0.25 |
+| 최신 버전 (12월 1일) | 1.19.6 | 2.4.3 |
 | 설치 패키지 | `opencode-ai` | `@opencode/cli` |
 | 실행 방식 | 터미널 프로세스마다 서버를 따로 띄움 | 사용자 계정당 백그라운드 서버 하나를 모든 창이 공유 |
 | 플러그인 | V1 플러그인 API | 새 플러그인 API (V1 플러그인은 동작 안 함) |
@@ -55,13 +55,13 @@ MCP(Model Context Protocol, 외부 도구를 AI에 연결하는 표준) 쪽도 �
 
 저는 기준을 하나만 두면 된다고 봐요. <strong>V1 플러그인 없이 일이 되는가</strong>예요.
 
-V1 플러그인은 V2에서 돌아가지 않아요. 파일을 옮기거나 설정 이름을 바꾸는 것만으로는 안 되고, 새 API로 다시 써야 해요. 대표적인 예가 oh-my-openagent(옛 Oh My OpenCode)예요. 9월 26일에 나온 [v5.0.0 릴리스 노트](https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.0.0)는 OpenCode v2 대응은 준비 중이라고만 적었어요. 그동안은 OpenCode 밖에서 도는 자체 실행판(OmO Native)을 권해요. 이 플러그인을 OpenCode 안에서 쓰고 있다면 지금은 V1에 남는 게 안전해요.
+V1 플러그인은 V2에서 돌아가지 않아요. 파일을 옮기거나 설정 이름을 바꾸는 것만으로는 안 되고, 새 API로 다시 써야 해요. 대표적인 예가 oh-my-openagent(옛 Oh My OpenCode)예요. 9월 26일에 나온 [v5.0.0 릴리스 노트](https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.0.0)는 OpenCode v2 대응은 준비 중이라고만 적었어요. 그동안은 OpenCode 밖에서 도는 자체 실행판(OmO Native)을 권해요. 12월 1일 기준 최신 v5.1.90의 README에도 OpenCode 2 지원 이야기는 없어요. 이 플러그인을 OpenCode 안에서 쓰고 있다면 지금은 V1에 남는 게 안전해요.
 
 플러그인을 안 써도, 아래 기능에 기대고 있다면 먼저 확인하세요. 모두 V2 공식 문서에 적힌 내용이에요.
 
 - <strong>LSP(언어 서버, 편집기처럼 코드 오류를 잡아 주는 기능)</strong>: 설정은 받아도 실행하지 않아요. 대신 린트나 타입 체크 명령으로 바꾸라고 안내해요.
 - <strong>CLAUDE.md</strong>: V2는 `AGENTS.md`만 읽어요. 클로드 코드(Claude Code)와 같이 쓰던 규칙 파일은 옮겨야 해요.
-- <strong>세션 공유</strong>: V2는 아직 세션 공유를 지원하지 않아요.
+- <strong>세션 공유</strong>: 이제 V1과 V2 모두 쓸 수 없어요. V1은 한국 시간 10월 16일 1.19.1에서 공유를 끝냈어요. V2는 처음부터 지원하지 않았고, 이후 `/share` 명령도 빠졌어요.
 - <strong>에이전트별 temperature</strong>: 값은 보존하지만 아직 모델 요청에 보내지 않아요. 모델 변형(variant)에 넣으라고 안내해요.
 
 반대로 이런 경우라면 V2로 가는 편이 나아요.
@@ -74,7 +74,7 @@ V1 플러그인은 V2에서 돌아가지 않아요. 파일을 옮기거나 설�
 
 주의할 점부터 볼게요. 두 버전은 같은 `opencode` 명령을 써서 나란히 설치되지 않아요. 패키지 매니저로 V1을 깔았다면 먼저 지우라고 공식 문서가 안내해요.
 
-예전 설치 명령 `curl -fsSL https://opencode.ai/install | bash`는 지금도 V1을 깔아요. 제가 스크립트를 열어 보니 GitHub의 최신 릴리스를 받는데, GitHub 릴리스에는 V1만 올라와 있어요. V2는 아래 명령 중 하나로 설치해요.
+예전 설치 명령 `curl -fsSL https://opencode.ai/install | bash`는 지금도 V1을 깔아요. 10월 16일 1.19.2부터 이 스크립트는 2.x 버전을 설치하지 않도록 바뀌었어요. V2는 아래 명령 중 하나로 설치해요.
 
 ```bash
 curl -fsSL https://opencode.ai/v2/install | bash
@@ -95,7 +95,7 @@ which opencode
 opencode --version
 ```
 
-`opencode v2.0.25`처럼 2로 시작하면 돼요. npm 설치와 버전 확인은 제가 10월 8일에 직접 돌려 봤어요. curl과 Homebrew 명령은 공식 문서에서 그대로 옮겼어요.
+`opencode v2.4.3`처럼 2로 시작하면 돼요. npm 설치와 버전 확인은 제가 10월 8일에 2.0.25로 직접 돌려 봤어요. curl과 Homebrew 명령은 공식 문서에서 그대로 옮겼어요.
 
 API 키를 셸 환경 변수로 넘기던 분은 하나를 더 챙기세요. V2에서는 내 셸이 아니라 백그라운드 서버가 키를 읽어요. 서버가 이미 떠 있으면 셸에서 새로 넣은 값은 보이지 않아요. 그럴 땐 서버 설정에 직접 넣고 다시 시작하세요.
 
@@ -112,11 +112,11 @@ opencode service start
 
 ### OpenCode 1은 계속 업데이트되나요?
 
-지금은 그래요. 1.18 버전대가 V2와 나란히 계속 나오고 있어요. 제가 찾은 공식 문서에는 V1 지원 종료 일정이 아직 없어요.
+아직은 1.19 버전대가 따로 나와요. 다만 V1도 이제 V2로 넘어가라고 안내해요. 10월 11일 1.19.0부터 `opencode upgrade --major`나 `/update`로 V2 업그레이드를 고를 수 있어요. 11월 17일 1.19.6부터는 OpenCode 1이 직접 2.0 업그레이드를 제안해요. 제가 찾은 공식 문서에는 V1 지원 종료 일정이 아직 없어요.
 
 ### OpenCode 2 릴리스 노트는 어디서 보나요?
 
-GitHub 릴리스 페이지에는 V1만 보여요. V2는 GitHub 저장소에 버전 태그만 올리고 있어요. 바뀐 내용은 공식 [V1 이전 가이드](https://opencode.ai/v2/docs/migrate-v1/)에 가장 잘 정리돼 있어요.
+이제 GitHub 릴리스 페이지에 V2 릴리스도 같이 올라와요. V1과 V2 버전이 섞여 있으니 번호 앞자리를 보고 고르세요. V1에서 바뀐 내용 전체는 공식 [V1 이전 가이드](https://opencode.ai/v2/docs/migrate-v1/)에 가장 잘 정리돼 있어요.
 
 ### 클로드 코드 스킬을 OpenCode 2에서 그대로 쓸 수 있나요?
 
@@ -124,4 +124,4 @@ GitHub 릴리스 페이지에는 V1만 보여요. V2는 GitHub 저장소에 버�
 
 ---
 
-참고 문서: [OpenCode V2 문서](https://opencode.ai/v2/docs/), [Migrate from V1](https://opencode.ai/v2/docs/migrate-v1/), [V2 Agents](https://opencode.ai/v2/docs/agents/), [V2 Instructions](https://opencode.ai/v2/docs/instructions/), [V2 Sharing](https://opencode.ai/v2/docs/sharing/), [V2 MCP servers](https://opencode.ai/v2/docs/mcp-servers/), [V2 Skills](https://opencode.ai/v2/docs/skills/), [anomalyco/opencode 저장소](https://github.com/anomalyco/opencode), [oh-my-openagent v5.0.0 릴리스 노트](https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.0.0)
+참고 문서 (2026년 12월 1일 재확인): [OpenCode V2 문서](https://opencode.ai/v2/docs/), [Migrate from V1](https://opencode.ai/v2/docs/migrate-v1/), [V2 Agents](https://opencode.ai/v2/docs/agents/), [V2 Instructions](https://opencode.ai/v2/docs/instructions/), [OpenCode v1.19.1 릴리스 노트(세션 공유 종료)](https://github.com/anomalyco/opencode/releases/tag/v1.19.1), [OpenCode v1.19.6 릴리스 노트](https://github.com/anomalyco/opencode/releases/tag/v1.19.6), [V2 MCP servers](https://opencode.ai/v2/docs/mcp-servers/), [V2 Skills](https://opencode.ai/v2/docs/skills/), [anomalyco/opencode 저장소](https://github.com/anomalyco/opencode), [oh-my-openagent v5.0.0 릴리스 노트](https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.0.0)

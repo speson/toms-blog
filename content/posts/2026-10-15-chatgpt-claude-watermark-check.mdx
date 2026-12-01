@@ -3,7 +3,7 @@ title: "ChatGPT·Claude 워터마크 확인 방법 — 글·이미지 감지 도
 thumbnail: "/thumbnails/chatgpt-claude-watermark-check.png"
 description: "챗GPT(ChatGPT)와 클로드(Claude) AI 워터마크 확인 방법을 글과 이미지로 나눠 정리했어요. 어떤 감지 도구로 어디서 확인하는지, 한국에서 쓴 글에도 워터마크가 들어가는지, 확인 결과를 어디까지 믿어도 되는지를 2026년 10월 공식 문서 기준으로 담았어요."
 date: "2026-10-15"
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-01"
 tags: ["ChatGPT", "Anthropic", "규제", "가이드"]
 category: "by-tom"
 subcategory: "column"
@@ -15,11 +15,11 @@ draft: false
 
 챗GPT(ChatGPT)와 클로드(Claude)가 만든 글과 이미지에는 이제 눈에 안 보이는 표시가 들어가요. 그런데 저는 "워터마크가 있으니 AI 글을 확인할 수 있다"는 말이 절반만 맞다고 봐요. 이 글을 읽으면 두 서비스에서 글과 이미지에 각각 무엇이 찍히는지, 누가 어디서 확인할 수 있는지 알 수 있어요.
 
-결론부터 표로 정리할게요 (2026년 10월 15일 기준).
+결론부터 표로 정리할게요 (2026년 10월 15일 작성, OpenAI 쪽은 12월 1일 재확인).
 
 | 구분 | ChatGPT (OpenAI) | Claude (Anthropic) |
 | --- | --- | --- |
-| 글 워터마크 | EU 사용자에게만 순차 적용 | 전 세계 기본 적용 |
+| 글 워터마크 | EU의 ChatGPT 글에만 적용, API는 직접 켜야 함 | 전 세계 기본 적용 |
 | 글 확인 도구 | 승인된 연구 기관만 | EU 법상 대상 기관·기업만 |
 | 이미지 표시 | C2PA 메타데이터 + SynthID 워터마크 | C2PA 메타데이터만 |
 | 이미지 확인 도구 | [openai.com/verify](https://openai.com/research/verify/), 누구나 | [claude.com/check-content](https://claude.com/check-content), 누구나 |
@@ -28,11 +28,11 @@ C2PA는 파일에 "어떤 도구로 만들었는지"를 서명해서 붙이는 �
 
 ## 한국에서 ChatGPT로 쓴 글에도 워터마크가 들어가나요?
 
-2026년 10월 기준으로는 기본으로 들어가지 않아요. OpenAI는 10월 5일 [EU 텍스트 출처 표시 방침](https://openai.com/index/eu-text-provenance/)을 발표했어요. 여기서 글 워터마크를 <strong>EU에 있는 ChatGPT·Codex 사용자에게만</strong> 몇 주에 걸쳐 넣겠다고 밝혔어요.
+2026년 12월 1일 기준으로도 기본으로 들어가지 않아요. OpenAI는 10월 5일 [EU 텍스트 출처 표시 방침](https://openai.com/index/eu-text-provenance/)을 발표했어요. 지금 OpenAI 헬프 문서는 글 워터마크가 <strong>EU에서 ChatGPT가 만든 글</strong>에 들어간다고 적어요. 한국은 대상이 아니에요.
 
 OpenAI의 글 워터마크 기술 이름은 <strong>textGrain</strong>이에요. 모델이 비슷한 후보 단어 중 하나를 무작위로 고를 때, 그 무작위성을 비밀 키로 살짝 조정해요. 숨은 문자나 공백을 넣지 않아서 읽는 사람은 차이를 알 수 없어요.
 
-API(개발자가 프로그램에서 모델을 부르는 통로)는 전 세계에서 쓸 수 있지만 기본은 꺼져 있어요. 직접 켜려면 아래 경로로 들어가요.
+API(개발자가 프로그램에서 모델을 부르는 통로)는 전 세계에서 켤 수 있지만 기본은 꺼져 있어요. 원하는 고객만 직접 켜는 방식이에요. 켜려면 아래 경로로 들어가요.
 
 - 조직 전체: Organization settings → Data controls → Text provenance
 - 프로젝트 하나만: Project Settings → Text provenance
@@ -44,9 +44,9 @@ Claude는 반대예요. Anthropic은 지역을 나눌 방법이 아직 없다며
 
 ## AI가 쓴 글의 워터마크는 어디서 확인하나요?
 
-일반 사용자가 쓸 수 있는 공식 도구는 두 회사 모두 없어요.
+일반 사용자가 쓸 수 있는 공식 도구는 두 회사 모두 없어요. OpenAI 쪽은 12월 1일에 다시 확인해도 그대로예요.
 
-- <strong>ChatGPT 글</strong>: openai.com/verify는 글을 지원하지 않아요. 글 감지기는 승인된 연구·학술 기관만 신청할 수 있어요. OpenAI 헬프 문서는 학생 과제의 AI 사용 확인 같은 학업 윤리 용도를 현재 대상에서 뺀다고 적었어요.
+- <strong>ChatGPT 글</strong>: openai.com/verify는 글을 지원하지 않아요. 글 감지기는 텍스트 출처를 연구하는 연구·학술 기관만 신청할 수 있어요. OpenAI 헬프 문서는 학생 과제의 AI 사용 확인 같은 학업 윤리 용도를 현재 대상에서 뺀다고 적었어요.
 - <strong>Claude 글</strong>: 감지 API(detection API)가 비공개 프리뷰예요. EU 법이 정한 규제 기관, 언론, 팩트체커, 연구자, 교육 기관 등이 신청할 수 있어요. 개인은 관심 등록만 가능해요.
 
 그래서 검색에 나오는 "ChatGPT 워터마크 확인 사이트"는 조심해서 봐야 해요. 두 회사의 워터마크는 비밀 키가 있어야 확인돼요. 숨은 문자도 넣지 않는다고 공식 문서에 적혀 있어요. 그러니 이런 사이트가 찾는 건 공식 워터마크가 아니에요. 대개 보이지 않는 특수문자나 AI 특유의 문체를 보고 추정하는 다른 방식이에요.
@@ -56,7 +56,7 @@ Claude는 반대예요. Anthropic은 지역을 나눌 방법이 아직 없다며
 이미지는 누구나 무료로 확인할 수 있어요. 순서는 이래요.
 
 1. 가능하면 <strong>처음 내려받은 원본 파일</strong>을 준비해요. 자르거나 다른 형식으로 바꾸지 않은 파일이 가장 정확해요.
-2. ChatGPT·Codex 이미지라면 [openai.com/verify](https://openai.com/research/verify/)에 올려요. PNG, JPG, WEBP와 일부 오디오 파일을 받아요.
+2. ChatGPT·Codex 이미지라면 [openai.com/verify](https://openai.com/research/verify/)에 올려요. PNG, JPG, WEBP, GIF 이미지와 오디오, PDF 파일을 받아요.
 3. Claude가 만든 파일이라면 [claude.com/check-content](https://claude.com/check-content)에 올려요. 이미지, 영상, 오디오를 100MB까지 받아요. 이 도구는 브라우저 안에서만 돌아서 파일이 서버로 가지 않아요.
 4. 결과에 표시가 나오면 그 회사 도구가 만들었거나 거쳤을 가능성이 높다는 뜻이에요.
 
@@ -96,4 +96,4 @@ Claude 파일에는 메타데이터만 붙어요. Anthropic도 캡처, 다시 �
 
 ---
 
-참고 문서 (2026년 10월 15일 확인): [Our approach to EU text provenance rules (OpenAI)](https://openai.com/index/eu-text-provenance/), [Provenance signals in OpenAI-generated content (OpenAI Help)](https://help.openai.com/en/articles/8912793-provenance-signals-in-openai-generated-content), [Verify OpenAI-generated content](https://openai.com/research/verify/), [How Claude marks AI-generated content (Claude Help)](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content), [How Claude's text watermark works (Anthropic)](https://www.anthropic.com/news/claude-text-watermark), [Claude Content Checker](https://claude.com/check-content)
+참고 문서 (2026년 10월 15일 확인, OpenAI 헬프는 12월 1일 재확인): [Our approach to EU text provenance rules (OpenAI)](https://openai.com/index/eu-text-provenance/), [Provenance signals in content processed by OpenAI tools (OpenAI Help)](https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools), [Verify OpenAI-generated content](https://openai.com/research/verify/), [How Claude marks AI-generated content (Claude Help)](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content), [How Claude's text watermark works (Anthropic)](https://www.anthropic.com/news/claude-text-watermark), [Claude Content Checker](https://claude.com/check-content)

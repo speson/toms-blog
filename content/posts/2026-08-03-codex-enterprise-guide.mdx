@@ -1,9 +1,9 @@
 ---
 title: "Codex 요금제 정리: Business vs Enterprise 가격 차이와 크레딧 과금 (2026)"
 thumbnail: "/thumbnails/codex-enterprise-guide.png"
-description: "코덱스(Codex) 비즈니스 플랜과 엔터프라이즈 플랜의 가격 차이, 토큰 사용량에 연동된 크레딧 과금 방식, 모델별 크레딧 요율을 2026년 9월 공식 문서 기준으로 정리했어요. 관리자 통제 설정과 회사 도입 순서까지 함께 담았어요."
+description: "코덱스(Codex) 비즈니스 플랜과 엔터프라이즈 플랜의 가격 차이, 토큰 사용량에 연동된 크레딧 과금 방식, 모델별 크레딧 요율을 2026년 12월 1일 공식 문서 기준으로 정리했어요. 관리자 통제 설정과 회사 도입 순서까지 함께 담았어요."
 date: "2026-08-03"
-updatedAt: "2026-09-27"
+updatedAt: "2026-12-01"
 tags: ["Codex", "OpenAI", "엔터프라이즈", "가이드"]
 category: "by-tom"
 subcategory: "column"
@@ -15,7 +15,7 @@ draft: false
 
 OpenAI의 코딩 에이전트 코덱스(Codex)는 이제 쓴 토큰 양만큼 크레딧을 깎는 방식으로 과금해요. 저는 그래서 플랜 이름보다 어떤 모델을 기본값으로 두느냐가 회사 비용을 더 크게 좌우한다고 봐요. 이 글에서는 Business와 Enterprise의 차이, 크레딧이 빠지는 구조, 도입 전에 걸어 둘 관리 설정을 한 번에 정리해요.
 
-이 글의 가격과 요율은 2026년 9월 27일에 [공식 요금 문서](https://learn.chatgpt.com/codex/pricing)에서 다시 확인한 값이에요.
+이 글의 가격과 요율은 2026년 12월 1일에 [공식 요금 문서](https://learn.chatgpt.com/codex/pricing)와 OpenAI 헬프 문서에서 다시 확인한 값이에요.
 
 ## Codex Business와 Enterprise는 무엇이 다른가요?
 
@@ -25,12 +25,14 @@ OpenAI의 코딩 에이전트 코덱스(Codex)는 이제 쓴 토큰 양만큼 �
 
 | 항목 | Business | Enterprise |
 | --- | --- | --- |
-| 가격 | 사용자당 월 $20 (연간 결제), 월 결제는 $25 | 영업 협의 |
-| 최소 인원 | 2명 | 국내 리셀러 삼성SDS 안내 기준 150석, 연간 계약 |
-| 좌석당 Codex 한도 | Plus와 같음 | 유연 과금이면 고정 한도 없이 크레딧만큼 사용 |
+| 가격 | 사용자당 월 Standard $20·Premium $100 (연간 결제), 월 결제는 $25·$125 | 영업 협의 |
+| 최소 인원 | 유료 좌석 1개 | 국내 리셀러 삼성SDS 안내 기준 150석, 연간 계약 |
+| 좌석당 Codex 한도 | Standard는 Plus와 같음, Premium은 Standard의 5배 | 유연 과금이면 고정 한도 없이 크레딧만큼 사용 |
 | 계정·권한 관리 | SAML SSO, MFA, 관리형 구성 | Business 기능 + SCIM, EKM, RBAC, 도메인 인증 |
 | 데이터 | 업무 데이터 기본 학습 제외 | Business 기능 + 데이터 보존·저장 지역 통제 |
 | 사용 현황 | 잔여 크레딧 확인, 사용량 리포트 다운로드 | 분석 대시보드, Analytics API, Compliance API·감사 로그 |
+
+Premium 좌석은 8월 24일에 생긴 Business용 상위 좌석이에요. Standard의 5배를 쓸 수 있고, 5시간 한도 없이 주간 한도만 있어요. 한 워크스페이스에서 Standard와 Premium 좌석을 섞어 쓸 수 있어요.
 
 표의 용어를 풀면 이래요. SCIM은 사내 계정 시스템과 사용자 목록을 자동으로 맞추는 표준이에요. EKM은 고객이 암호화 키를 직접 관리하는 기능이고, RBAC는 역할별로 권한을 나누는 방식이에요.
 
@@ -42,25 +44,32 @@ Enterprise가 필요해지는 시점은 보통 인원보다 데이터 요건이 
 
 크레딧 과금은 세 단계로 움직여요.
 
-1. <strong>좌석 포함 한도</strong>: 5시간 단위로 다시 채워지는 사용량이에요. Business 좌석은 Plus와 같은 한도를 받아요.
+1. <strong>좌석 포함 한도</strong>: 5시간과 주간 단위로 다시 채워지는 사용량이에요. Standard 좌석은 Plus와 같은 한도를 받아요. Premium 좌석은 5시간 한도가 없어요.
 2. <strong>워크스페이스 크레딧</strong>: 포함 한도를 넘으면 회사가 산 공유 크레딧에서 빠져요.
 3. <strong>모델별 요율</strong>: 100만 토큰당 몇 크레딧을 깎을지 모델마다 달라요.
 
-Business 좌석 하나가 5시간 동안 보낼 수 있는 로컬 메시지 추정치는 아래와 같아요. 작업 크기에 따라 달라지는 추정치라 고정 한도는 아니에요.
+Business Standard 좌석 하나가 5시간 동안 보낼 수 있는 로컬 메시지 추정치는 아래와 같아요 (12월 1일 기준). 작업 크기에 따라 달라지는 추정치라 고정 한도는 아니에요.
 
-| 모델 | 5시간당 로컬 메시지 (Business 추정) |
+| 모델 | 5시간당 로컬 메시지 (Business Standard 추정) |
 | --- | --- |
+| GPT-6.2 Astra | 6–50 |
+| GPT-6.2 Sol | 17–180 |
 | GPT-6 Astra | 5–45 |
+| GPT-6.1 Sol | 15–160 |
+| GPT-6.1 Terra | 35–285 |
 | GPT-6 Sol | 15–150 |
 | GPT-6 Luna | 350–3,000 |
-| GPT-5.6 Sol | 10–100 |
-| GPT-5.6 Terra | 25–200 |
-| GPT-5.6 Luna | 250–2,000 |
+
+9월 판에 있던 GPT-5.6 모델의 추정치는 공식 문서에서 빠졌어요.
 
 포함 한도를 넘은 뒤에는 아래 요율로 크레딧이 빠져요.
 
 | 모델 | 입력 (100만 토큰당) | 출력 (100만 토큰당) |
 | --- | --- | --- |
+| GPT-6.2 Astra | 200 크레딧 | 1,000 크레딧 |
+| GPT-6.2 Sol | 50 크레딧 | 250 크레딧 |
+| GPT-6.1 Sol | 50 크레딧 | 250 크레딧 |
+| GPT-6.1 Terra | 25 크레딧 | 125 크레딧 |
 | GPT-6 Astra | 250 크레딧 | 1,250 크레딧 |
 | GPT-6 Sol | 50 크레딧 | 250 크레딧 |
 | GPT-6 Luna | 2.5 크레딧 | 12.5 크레딧 |
@@ -68,17 +77,21 @@ Business 좌석 하나가 5시간 동안 보낼 수 있는 로컬 메시지 추�
 | GPT-5.6 Terra | 50 크레딧 | 300 크레딧 |
 | GPT-5.6 Luna | 5 크레딧 | 30 크레딧 |
 
-GPT-5.6 Sol의 요율은 프로모션 가격이에요. 공식 문서는 최소 2026년 11월 21일까지 유지된다고 적었어요. 이 프로모션은 구매한 크레딧에만 적용되고, 좌석 포함 한도는 그대로예요.
+GPT-5.6 Sol의 요율은 프로모션 가격이에요. 12월 1일 요율표에도 "최소 2026년 11월 21일까지"라는 문구가 그대로 남아 있어요. 새 종료일은 공개되지 않았어요. 이 프로모션은 구매한 크레딧에만 적용되고, 좌석 포함 한도는 그대로예요.
 
-모델 선택이 비용을 얼마나 바꾸는지 계산해 보면 이래요. 같은 GPT-5.6 안에서 Sol은 Luna보다 입력 요율이 20배 비싸요. GPT-6 안에서는 Astra가 Luna의 100배예요. 이 글의 예전 판에는 "3~25배"와 "Sol 6~25배"가 섞여 있었는데, 요율표가 바뀌어서 지금 기준으로 다시 계산했어요.
+GPT-5.6 Sol과 Terra는 12월 23일 Work·Codex에서 은퇴할 예정이에요. GPT-5.6 Sol은 그 뒤에도 Daybreak Blue에서만 남아요. 지금 기본 모델로 쓰고 있다면 GPT-6.2 Sol로 옮길 준비를 하세요.
 
-빠른 모드(Fast mode)도 비용을 키워요. GPT-6 모델은 빠른 모드를 켜면 표준 요율의 2.5배가 빠져요.
+모델 선택이 비용을 얼마나 바꾸는지 계산해 보면 이래요. 같은 GPT-5.6 안에서 Sol은 Luna보다 입력 요율이 20배 비싸요. GPT-6 안에서는 Astra가 Luna의 100배예요. GPT-6.2 안에서는 Astra가 Sol의 4배예요. 이 글의 예전 판에는 "3~25배"와 "Sol 6~25배"가 섞여 있었는데, 요율표가 바뀌어서 지금 기준으로 다시 계산했어요.
+
+빠른 모드(Fast mode)도 비용을 키워요. 크레딧으로 쓰면 보통 표준 요율의 2배가 빠져요. 다만 2026년 12월 31일까지는 Business Standard·Premium 좌석의 빠른 모드가 표준 요율로 계산돼요.
 
 크레딧을 운영할 때 챙길 건 세 가지예요.
 
 - <strong>자동 충전 한도</strong>: Business 워크스페이스 소유자는 자동 충전(automatic recharge)을 켤 수 있어요. 켠다면 월 충전 한도와 사용량 알림부터 설정하세요. [에이전트 비용 사고](/posts/2026-07-21-agent-runaway-receipts)를 막는 최소 장치예요.
 - <strong>유효 기간</strong>: Business 크레딧은 구매 후 12개월 동안 쓸 수 있어요. Enterprise는 계약서(Order Form)에 적힌 조건을 따라요.
 - <strong>구매 단가</strong>: 크레딧 한 개의 달러 가격은 플랜과 계약에 따라 다르다고만 공개돼 있어요. 견적은 영업 담당자에게 받아야 해요.
+
+달러로 바로 내는 종량제 가격은 공개돼 있어요. Codex 요금 문서 기준 GPT-6.2 Sol은 100만 토큰당 입력 $2, 출력 $10이에요. GPT-6.2 Astra는 입력 $8, 출력 $40이에요.
 
 API 키 방식도 있어요. 5시간 한도 없이 API 요금으로 내는 종량제예요. 대신 GitHub 코드 리뷰, Slack 연동 같은 클라우드 기능은 쓸 수 없어요. 그래서 CI(자동 빌드·테스트 파이프라인)는 API 키로, 개발자 좌석은 Business로 나누는 구성이 자연스러워요.
 
@@ -122,7 +135,7 @@ Business 이상에서는 클라우드에서 정책을 내려주는 방식도 쓸
 
 ### Codex Business 플랜 가격은 얼마인가요?
 
-연간 결제 기준 사용자당 월 $20이에요. 월 결제는 $25이고, 최소 2명부터 가입할 수 있어요 (2026년 9월 기준).
+Standard 좌석은 연간 결제 기준 사용자당 월 $20, 월 결제는 $25예요. Premium 좌석은 연간 결제 월 $100, 월 결제 $125예요. 유료 좌석 1개부터 시작할 수 있어요 (2026년 12월 1일 기준).
 
 ### Codex 크레딧은 이월되나요?
 
@@ -138,4 +151,4 @@ Business 크레딧은 구매 후 12개월 동안 쓸 수 있어요. Enterprise�
 
 ---
 
-참고 문서: [Codex 요금·한도](https://learn.chatgpt.com/codex/pricing), [Business·Enterprise 크레딧 요율표](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing), [유연 과금 FAQ](https://help.openai.com/en/articles/11487671-flexible-pricing-for-the-enterprise-edu-and-business-plans), [관리자 롤아웃 가이드](https://learn.chatgpt.com/codex/enterprise/admin-setup), [관리형 구성](https://learn.chatgpt.com/codex/enterprise/managed-configuration), [삼성전자 ChatGPT·Codex 도입 (OpenAI)](https://openai.com/ko-KR/index/samsung-electronics-chatgpt-codex-deployment/), [삼성SDS ChatGPT Enterprise 안내](https://www.samsungsds.com/kr/chatgpt-enterprise/chatgpt-enterprise.html)
+참고 문서 (2026년 12월 1일 확인): [ChatGPT Business 개요](https://help.openai.com/en/articles/8792828-chatgpt-business-overview), [Business 결제·좌석 관리](https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business), [Codex 요금·한도](https://learn.chatgpt.com/codex/pricing), [Business·Enterprise 크레딧 요율표](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing), [유연 과금 FAQ](https://help.openai.com/en/articles/11487671-flexible-pricing-for-the-enterprise-edu-and-business-plans), [관리자 롤아웃 가이드](https://learn.chatgpt.com/codex/enterprise/admin-setup), [관리형 구성](https://learn.chatgpt.com/codex/enterprise/managed-configuration), [삼성전자 ChatGPT·Codex 도입 (OpenAI)](https://openai.com/ko-KR/index/samsung-electronics-chatgpt-codex-deployment/), [삼성SDS ChatGPT Enterprise 안내](https://www.samsungsds.com/kr/chatgpt-enterprise/chatgpt-enterprise.html)

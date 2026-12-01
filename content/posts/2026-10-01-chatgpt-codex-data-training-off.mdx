@@ -1,102 +1,93 @@
 ---
-title: "ChatGPT·Codex 학습 끄기 — 챗지피티·GPT 데이터 학습 설정, 메모리·임시 채팅까지"
+title: "Codex 학습 끄기 — 코덱스 작업 데이터가 학습에 쓰이지 않게 하는 설정"
 thumbnail: "/thumbnails/chatgpt-codex-data-training-off.png"
-description: "Codex 학습 끄기, 챗지피티(ChatGPT)·GPT 학습 끄기 방법을 한 번에 정리했어요. 코덱스(Codex)와 챗GPT(ChatGPT)에서 Improve the model for everyone를 끄는 경로, 메모리·개인화와의 차이, Temporary Chat, 요금제별 기본값을 2026년 10월 공식 헬프 기준으로 정리했어요."
+description: "Codex 학습 끄기 방법만 따로 정리했어요. 개인 ChatGPT 계정으로 쓰는 코덱스(Codex)는 Improve the model for everyone 설정을 따르고, Computer Use 스크린샷도 여기에 포함돼요. 로컬 기록 저장, 메모리, Business·Enterprise 기본값까지 Codex 데이터 관점에서 공식 문서 기준으로 담았어요."
 date: "2026-10-01"
-updatedAt: "2026-11-02"
+updatedAt: "2026-12-01"
 tags: ["ChatGPT", "Codex", "OpenAI", "가이드", "프라이버시"]
 category: "by-tom"
 subcategory: "column"
 source: "original"
 sourceUrl: ""
-tldrVerdict: "개인 요금제에선 Improve the model for everyone를 꺼야 새 대화와 Codex 작업이 학습에 안 들어가요. 메모리·임시 채팅은 별개 스위치라 목적별로 나눠 두는 게 맞다고 봐요."
+tldrVerdict: "Codex는 ChatGPT의 학습 설정을 그대로 따르니, 그 설정을 끄면 새 Codex 작업도 학습에서 빠져요. 로컬 기록과 메모리는 별도 설정이라 따로 확인하는 게 맞다고 봐요."
 draft: false
 ---
 
-ChatGPT 개인 요금제에서는 대화가 모델 학습에 쓰일 수 있어요. 저는 채팅 기록(히스토리)과 학습(트레이닝)을 같은 스위치로 보면 설정이 꼬인다고 봐요. 이 글에서는 학습 끄기, 메모리·개인화, Temporary Chat, Codex까지 2026년 10월 공식 문서 기준으로 나눠 정리해요.
+코덱스(Codex)로 일을 시키면 코드와 명령 결과, 화면 캡처가 OpenAI 서버로 가요. 저는 Codex의 학습 여부가 Codex 안이 아니라 <strong>ChatGPT 설정 한 곳</strong>에서 정해진다는 점을 많이 놓친다고 봐요. 이 글을 읽으면 Codex 작업이 학습에 쓰이는지 확인하는 법과 끄는 법, 로컬 기록처럼 따로 챙길 설정을 알 수 있어요.
 
-## Improve the model for everyone는 어디서 끄나요?
+ChatGPT 대화만 학습에서 빼려는 분은 웹·모바일 메뉴 경로를 단계별로 적은 [ChatGPT 학습 끄기](/posts/2026-12-01-chatgpt-training-off-how-to) 글을 먼저 보세요. 이 글은 2026년 12월 1일 OpenAI 헬프 문서를 다시 확인해 Codex 쪽만 남겼어요.
 
-학습 옵트아웃의 공식 이름은 <strong>Improve the model for everyone</strong>예요. 경로만 기억하면 돼요.
+## Codex 작업도 모델 학습에 쓰이나요?
 
-| 환경 | 경로 |
-| --- | --- |
-| 웹 (로그인) | 프로필 → Settings → Data controls → Improve the model for everyone 끄기 → Done |
-| iOS / Android | 사이드바 → 프로필 → Data controls → 같은 토글 끄기 |
-| 비로그인 | Settings에서 끄기 (그 브라우저에만 저장) |
+어떻게 로그인했느냐에 따라 달라요 (2026년 12월 1일 기준).
 
-끄면 <strong>새 대화는 학습에 쓰이지 않아요.</strong> 이미 저장된 채팅은 히스토리에 그대로 남아요. 아카이브·프로젝트 채팅도 지우지 않아요. 기록 보존과 학습 여부는 별개예요.
+| Codex 로그인 방식 | 학습 기본값 |
+| :- | :- |
+| 개인 ChatGPT 계정 (Free·Go·Plus·Pro) | ChatGPT의 학습 설정을 그대로 따라요 |
+| Business·Enterprise·Edu 워크스페이스 | 기본적으로 학습에 쓰지 않아요 |
+| API 키 | 기본적으로 학습에 쓰지 않아요 |
 
-Privacy Portal에서 <strong>Do not train on my content</strong>를 골라도 같은 효과가 나요. OpenAI는 ChatGPT Data controls와 Portal 중 하나만 해도 충분하다고 적어요 ([Data controls](https://help.openai.com/en/articles/7730893-data-controls-faq), [How your data is used](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)).
+개인 계정이라면 ChatGPT에서 학습이 켜져 있을 때 Codex 작업도 학습에 쓰일 수 있어요. 개인 요금제는 이 설정이 기본으로 켜져 있어요.
 
-요금제 기본값은 이렇게 갈려요 (2026년 10월 헬프 기준).
+여기에는 Computer Use(컴퓨터 화면을 보고 조작하는 기능)가 찍은 스크린샷도 들어가요. OpenAI 헬프는 ChatGPT의 학습 설정이 이 스크린샷에도 적용된다고 적어요.
 
-| 계정·워크스페이스 | 학습 기본값 |
-| --- | --- |
-| Free / Plus / Pro 개인 | 켜짐 → 끌 수 있음 |
-| Business / Enterprise / Edu / Healthcare | 기본적으로 학습에 안 씀 |
-| API Platform | 기본적으로 안 씀 (조직이 공유를 켤 수는 있음) |
+## Codex 학습은 어디서 끄나요?
 
-한 가지 예외를 꼭 알아 두세요. 학습을 끈 뒤에도 답변에 좋아요·싫어요 같은 <strong>피드백을 직접 누르면</strong>, 그 피드백이 묶인 대화 전체가 학습에 쓰일 수 있어요. 옵트아웃이 “피드백까지 영구 차단”은 아니에요.
+Codex 앱이 아니라 <strong>ChatGPT 설정</strong>에서 꺼요. 웹 기준 경로는 이래요.
 
-## 메모리·개인화는 학습 끄기와 다른가요?
+1. 웹에서 ChatGPT에 로그인해요.
+2. <strong>Settings</strong>를 열어요.
+3. <strong>Data controls</strong>를 골라요.
+4. <strong>Improve the model for everyone</strong>를 꺼요.
 
-네. <strong>모델 학습</strong>과 <strong>개인화(메모리)</strong>는 서로 다른 설정이에요.
+프라이버시 포털(Privacy Portal)에서 <strong>Do not train on my content</strong>를 골라도 돼요. OpenAI는 둘 중 하나만 해도 ChatGPT 대화와 Codex 작업 모두에 충분하다고 적어요.
 
-- 학습: Settings → <strong>Data controls</strong> → Improve the model for everyone
-- 개인화: Settings → <strong>Personalization</strong> → Memory
+끈 뒤에도 남는 예외가 두 가지 있어요.
 
-Memory가 켜져 있으면 ChatGPT가 과거 대화·저장된 기억·커스텀 지시 등을 참고해 답을 맞춰요. 끄는 건 다음 응답에 그 맥락을 덜 쓰는 일이에요. 학습 토글을 끈다고 Memory가 자동으로 꺼지지는 않아요. 반대로 Memory만 꺼도 학습 설정은 그대로예요 ([Memory in ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt)).
+- 끈 뒤에 시작한 <strong>새 작업</strong>부터 학습에서 빠져요. 이미 끝난 작업까지 소급한다는 말은 문서에 없어요.
+- 개인 계정에서 Daybreak 같은 보안 전용 접근 프로그램을 켜고 작업하면, 그 세션은 학습을 꺼도 쓰일 수 있어요.
 
-플랜·지역에 따라 UI 이름이 조금 달라요. 자주 나오는 항목은 이래요.
+## 로컬 기록과 클라우드 환경은 따로 봐야 하나요?
 
-- Reference saved memories — 명시적으로 기억하라고 한 내용
-- Reference chat history — 과거 대화에서 끌어온 취향·맥락
-- Manage / Memory summary — 무엇이 기억되는지 보고 지우기
+네. 학습 설정은 OpenAI 서버가 내 데이터를 어떻게 쓸지를 정해요. 내 컴퓨터에 무엇이 남는지는 다른 설정이 맡아요.
 
-saved memories를 끄면 chat history 참조도 같이 꺼지는 경우가 있어요. 채팅을 지워도 별도 saved memory는 남을 수 있어요. 완전히 없애려면 기억과 원본 대화 둘 다 확인해야 해요.
+로컬 Codex는 대화 기록을 `history.jsonl` 파일에 저장해요. 남기기 싫다면 `~/.codex/config.toml`에 아래처럼 적어요.
 
-로컬 Codex의 Memories(`[features] memories = true`)는 ChatGPT 웹 Memory와 <strong>저장소가 다릅니다</strong>. 켜는 법은 [Codex 메모리 켜는 법 가이드](/posts/2026-07-28-codex-memory-image-guide)에 정리해 두었어요.
+```toml
+[history]
+persistence = "none"
+```
 
-## Temporary Chat과 Codex는 어떻게 맞춰 두나요?
+기본값은 `save-all`이에요. 키 이름은 공식 설정 레퍼런스에서 확인했고 이 값을 직접 넣어 돌려 보지는 않았어요. 다른 키와 파일 위치는 [config.toml 가이드](/posts/2026-09-28-codex-config-toml-guide)에 정리해 뒀어요.
 
-<strong>Temporary Chat</strong>은 “이번만 가볍게”용이에요. 새 채팅에서 Temporary를 고르고, 첫 메시지 전에 Personalized / Unpersonalized를 정해요.
+로컬 Codex의 메모리(Memories)도 별개예요. 학습 설정을 꺼도 메모리가 꺼지지는 않아요. 켜고 끄는 법은 [Codex 메모리 켜는 법 가이드](/posts/2026-07-28-codex-memory-image-guide)에 있어요.
 
-임시로 유지되는 동안에는 히스토리에 안 남고, 메모리를 만들거나 갱신하지 않으며, 모델 개선에도 안 쓰여요. 안전 목적으로 최대 30일 복사본이 남을 수 있어요. 나중에 Save하면 일반 채팅이 되고, 그때부터는 계정의 개인화·학습 설정을 따릅니다 ([Temporary chat](https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt)).
+클라우드 환경도 한 번 확인하세요. 이 글의 10월 판에는 Codex 설정의 Include environments 항목을 적었어요. 12월 1일 헬프 문서에서는 이 항목을 찾지 못했어요. 클라우드 환경에 코드와 비밀 값이 들어 있다면 Codex 설정 화면에 비슷한 항목이 있는지 직접 보세요.
 
-<strong>Codex</strong>는 ChatGPT 계정으로 로그인하면 Data controls가 이어져요. 개인 요금제에서 Improve the model for everyone를 끄면 <strong>새 Codex 작업도 학습에서 빠져요</strong> (Computer Use 스크린샷 포함). Business·Enterprise 쪽은 기본적으로 학습에 안 쓰는 쪽이에요 ([Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-icodex-in-chatgpt)).
+저는 개인 계정이라면 이렇게 나눠 두는 게 맞다고 봐요.
 
-다만 Codex에는 별도 스위치가 하나 더 있어요. Codex settings의 <strong>Include environments</strong>예요. 환경(environment) 맥락을 학습에 넣을지 정하는 값이고, ChatGPT Data controls나 Privacy Portal을 바꿔도 이 값은 따라 바뀌지 않아요. 코드·시크릿이 들어 있는 클라우드 환경을 쓰면 여기도 같이 확인하는 게 좋아요.
-
-로컬 디스크에 대화 파일을 남길지 말지는 `~/.codex/config.toml`의 `[history] persistence`로 조절해요. 경로·키 이름은 [config.toml 가이드](/posts/2026-09-28-codex-config-toml-guide)를 보면 돼요. 학습 옵트아웃과는 또 다른 축이에요 — 하나는 OpenAI 서버 쪽 학습, 다른 하나는 내 PC에 파일이 쌓이는지예요.
-
-실무에서는 이렇게 나눠 두는 편이 맞다고 봐요.
-
-1. 평소: Data controls에서 학습 끄기 (개인 Free/Plus/Pro)
-2. 민감한 한 턴: Temporary Chat + Unpersonalized
-3. Codex 클라우드 환경: Include environments 확인
-4. 로컬 Codex: 필요하면 history persistence를 `none`으로
-
-광고·요금제별로 프라이버시 상품이 갈리는 큰 그림은 [광고 vs 프라이버시 칼럼](/posts/2026-08-20-chatgpt-ads-vs-privacy)에 적어 둔 적이 있어요. 오늘 글은 그중에서도 “지금 토글을 어디에 두나”에만 초점을 맞춰요.
+1. 웹 ChatGPT의 Data controls에서 학습을 꺼요.
+2. 비밀 값이 많은 저장소라면 로컬 기록을 `none`으로 둬요.
+3. 회사 코드는 개인 계정 대신 회사 워크스페이스로 로그인해요.
 
 ## 자주 묻는 질문
 
-### 학습을 끄면 이전 대화도 학습에서 빠지나요?
+### Codex CLI만 쓰는데 웹 설정도 봐야 하나요?
 
-헬프는 <strong>새 대화·작업</strong>부터라고 적어요. 과거 데이터 처리까지 자동 소급한다고 약속하지는 않아요. 지우고 싶으면 채팅 삭제·계정 삭제·Privacy Portal 요청을 따로 봐야 해요.
+네. 학습 설정은 ChatGPT의 Data controls나 프라이버시 포털에 있어요. Codex만 쓰는 사람도 한 번은 열어서 확인해야 해요.
 
-### Plus만 해당하나요?
+### 회사 워크스페이스로 쓰면 따로 끌 게 있나요?
 
-아니요. Free·Plus·Pro 개인 워크스페이스가 기본 켜짐이고 끌 수 있어요. Business·Enterprise·Edu·Healthcare는 기본이 학습 미사용이에요.
+Business·Enterprise·Edu는 기본적으로 학습에 쓰지 않아요. 워크스페이스의 보존 기간과 정책은 관리자에게 확인하세요.
 
-### Codex CLI만 쓰고 ChatGPT 웹을 안 열어도 되나요?
+### API 키로 Codex를 쓰면 어떻게 되나요?
 
-학습 토글은 ChatGPT Data controls(또는 Privacy Portal)에 있어요. Codex만 쓰는 사람도 한 번은 웹·앱 설정이나 Portal을 열어 확인하는 게 맞아요. Include environments는 Codex settings 쪽이에요.
+API 입력과 출력은 기본적으로 모델 학습에 쓰이지 않아요. 다만 일부 API 고객의 데이터는 안전 분류기 학습에 쓰일 수 있다고 적혀 있어요.
 
-### 메모리만 끄면 학습도 같이 꺼지나요?
+### 학습을 끄면 Codex 메모리도 꺼지나요?
 
-아니요. Memory와 Improve the model for everyone는 별개예요. 둘 다 끄고 싶으면 각각 꺼야 해요.
+아니요. 학습 설정과 메모리는 별개예요. 둘 다 원하면 각각 꺼야 해요.
 
 ---
 
-참고 문서: [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq), [How your data is used to improve model performance](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), [Memory in ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt), [Temporary chat in ChatGPT](https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt), [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-icodex-in-chatgpt), [정책 페이지(How your data is used)](https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/)
+참고 문서 (2026년 12월 1일 확인): [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq), [How your data is used to improve model performance](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-icodex-in-chatgpt), [Codex 설정 레퍼런스](https://developers.openai.com/codex/config-reference)
