@@ -3,7 +3,7 @@ title: "GPT-6.2 Astra Sol 차이 — Codex에서 어떤 모델을 기본으로 �
 thumbnail: "/thumbnails/gpt-6-2-astra-sol-difference.png"
 description: "11월 17일 나온 GPT-6.2 아스트라(Astra)와 솔(Sol)의 차이를 코덱스(Codex) 사용자 기준으로 정리했어요. 사용량을 얼마나 쓰는지, 어떤 일에 어느 모델이 맞는지, 기본 모델을 바꾸는 법을 2026년 11월 19일 기준 공식 문서로 확인했어요."
 date: "2026-11-19"
-updatedAt: "2026-11-23"
+updatedAt: "2026-12-01"
 tags: ["Codex", "ChatGPT", "OpenAI", "GPT-6.2", "가이드"]
 category: "by-tom"
 subcategory: "column"
@@ -77,7 +77,7 @@ model_reasoning_effort = "medium"
 
 모델 이름은 OpenAI가 API용으로 공개한 `gpt-6.2-astra`, `gpt-6.2-sol`과 같은 형식으로 적었어요. 계정에 따라 목록이 다를 수 있으니 `/model`에 보이는 이름과 맞는지 먼저 확인하세요. 설정 파일 위치와 다른 키는 [Codex config.toml 가이드](/posts/2026-09-28-codex-config-toml-guide)에 정리해 뒀어요.
 
-12월부터는 ChatGPT 대화도 Codex와 같은 사용량을 나눠 쓰게 돼요. 기본 모델을 지금 정리해 두면 그때 덜 당황할 거라고 봐요. 무엇이 바뀌는지는 [ChatGPT·Codex 사용량 한도 통합](/posts/2026-11-02-chatgpt-codex-shared-usage-limit) 글을 보세요.
+12월부터 ChatGPT 대화도 Codex와 같은 사용량을 나눠 쓰기 시작해요. 정확한 적용 날짜는 12월 1일 기준 아직 발표되지 않았어요. 기본 모델을 미리 정리해 두면 적용될 때 덜 당황할 거라고 봐요. 무엇이 바뀌는지는 [ChatGPT·Codex 사용량 한도 통합](/posts/2026-11-02-chatgpt-codex-shared-usage-limit) 글을 보세요.
 
 ## 자주 묻는 질문
 
@@ -85,9 +85,11 @@ model_reasoning_effort = "medium"
 
 Plus, Pro, Business, Enterprise, Edu에서 ChatGPT Work와 Codex로 쓸 수 있어요. Enterprise와 Edu는 기본으로 꺼져 있어서 관리자가 켜야 해요. Free와 Go 요금제의 Codex는 GPT-6 Luna만 안내돼 있어요.
 
-### 일반 ChatGPT 대화창에서도 Astra와 Sol을 고를 수 있나요?
+### 일반 ChatGPT 대화창에서도 GPT-6.2를 쓸 수 있나요?
 
-아니요. 2026년 11월 19일 기준으로 두 모델은 ChatGPT의 Work에서 써야 해요. 일반 대화(Chat)에서 고를 수 있는 모델은 따로 있어요.
+이제 쓸 수 있어요. 11월 23일부터 유료 요금제의 Chat 탭에 GPT-6.2가 순차 적용되고 있어요. Chat에서는 Instant와 Thinking이 대화용으로 조정한 GPT-6.2로 바뀌어요.
+
+다만 Astra와 Sol을 이름으로 고르는 방식은 아니에요. OpenAI 요금표는 Chat의 GPT-6.2를 GPT-6.2 Sol로 적어요. Astra는 지금도 Work와 Codex에서만 써요. Pro의 GPT-6 Pro는 그대로예요.
 
 ### 한도에 걸리면 모델을 바꿔서 사용량을 돌려받을 수 있나요?
 
@@ -95,8 +97,8 @@ Plus, Pro, Business, Enterprise, Edu에서 ChatGPT Work와 Codex로 쓸 수 있�
 
 ### 이전 모델인 GPT-6.1 Sol도 계속 쓸 수 있나요?
 
-네. 11월 19일 기준 요금 문서에 GPT-6.1 Sol과 GPT-6 Astra도 함께 올라 있어요. 언제까지 남을지는 공지되지 않았어요.
+네. 12월 1일 기준 요금 문서에도 GPT-6.1 Sol과 GPT-6 Astra가 함께 올라 있어요. 언제까지 남을지는 공지되지 않았어요.
 
 ---
 
-참고 문서 (2026년 11월 19일 확인): [Introducing GPT-6.2 Astra and Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [GPT-6.2 | ChatGPT Learn](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol), [Pricing | ChatGPT Learn](https://learn.chatgpt.com/docs/pricing)
+참고 문서 (2026년 11월 19일 확인, Chat 적용과 요금 문서는 12월 1일 재확인): [Introducing GPT-6.2 Astra and Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [GPT-6.2 | ChatGPT Learn](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol), [Pricing | ChatGPT Learn](https://learn.chatgpt.com/docs/pricing), [GPT-6 and other models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt), [ChatGPT 크레딧 요율표](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing)
