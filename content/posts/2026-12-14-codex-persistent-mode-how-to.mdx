@@ -1,0 +1,100 @@
+---
+title: "Codex 퍼시스턴트 모드 켜는 법 — GPT-6.3 Astra에 긴 작업 맡기기 전 볼 한도"
+thumbnail: "/thumbnails/codex-persistent-mode-how-to.png"
+description: "GPT-6.3 아스트라(Astra)와 함께 나온 코덱스(Codex) 퍼시스턴트 모드(Persistent mode)를 어디서 켜는지, 사용량 한도를 얼마나 빨리 줄이는지, 몇 시간짜리 일을 맡기기 전에 무엇을 적어 둘지 2026년 12월 OpenAI 공식 문서로 정리했어요."
+date: "2026-12-14"
+updatedAt: "2026-12-14"
+tags: ["Codex", "OpenAI", "가이드", "요금제"]
+category: "by-tom"
+subcategory: "column"
+source: "original"
+sourceUrl: ""
+tldrVerdict: "퍼시스턴트 모드는 켜는 것보다 언제 멈출지 적는 게 먼저예요. Plus라면 테스트로 끝을 확인할 수 있는 일에만 켜는 편이 한도를 지켜요."
+draft: false
+---
+
+코덱스(Codex)에 일을 맡기고 몇 시간 자리를 비워도 될까요? GPT-6.3 아스트라(Astra)와 함께 나온 퍼시스턴트 모드(Persistent mode)가 바로 그 쓰임을 위한 기능이에요. 한 번 받은 요청을 붙들고, 새 지시 없이 몇 시간씩 고치고 다시 시도해요. 걸리는 건 비용. OpenAI도 이 모드가 토큰을 훨씬 많이 쓸 수 있다고 직접 경고했어요. 그래서 켜는 위치만큼, 언제 멈출지 적는 법과 한도가 줄어드는 방식을 알고 시작해야 해요.
+
+## Codex 퍼시스턴트 모드는 어디서 켜나요?
+
+<strong>기본값은 꺼짐</strong>. 켜는 곳은 ChatGPT 데스크톱 앱이에요. 순서는 OpenAI의 [긴 작업 가이드](https://developers.openai.com/codex/long-running-work)에 나온 그대로예요.
+
+1. 데스크톱 앱에서 Settings > General로 가서 Persistent mode를 켜요. 모델 선택 메뉴에 무한대 버튼(∞)이 생겨요.
+2. 대화로 돌아와 입력창 아래 모델 선택 메뉴를 열고 GPT-6.3 Astra를 골라요.
+3. 추론 슬라이더 옆의 ∞ 버튼을 눌러요. 메뉴에 Persistent가 보이면 켜진 거예요.
+4. 원하는 결과를 적고 보내요.
+
+켜져 있는 동안 추론 강도(reasoning effort, 모델이 답하기 전에 얼마나 오래 생각할지 정하는 값)는 고정돼요. 입력창에 `/persistent`나 `/goal`을 써도 같은 모드가 켜지는데, 지원 모델에서는 두 명령이 똑같이 동작한다는 게 문서 설명이에요.
+
+저는 이 기능을 직접 켜 보지 않았어요. 위 순서와 아래 한도 설명은 2026년 12월 14일에 확인한 OpenAI 문서 기준이에요.
+
+예전의 목표 모드(Goal mode)와는 무엇이 다를까요? 목표 모드는 턴(turn, 내가 한 번 보내고 모델이 한 번 답하는 단위) 사이에 알림을 넣어 남은 일을 이어 갔어요. 퍼시스턴트 모드는 한 턴 안에서 피드백을 반영하고 남은 일로 돌아가죠. 퍼시스턴트를 쓸 수 없는 모델에서 `/goal`을 치면 지금도 예전 목표 모드가 켜져요.
+
+터미널용 Codex CLI는 어떨까요? GPT-6.3 Astra를 고르려면 0.177.1 이상이 필요해요. 다만 공식 가이드는 CLI의 `/goal`을 "목표 모드를 시작한다"고만 안내하죠. CLI에서 퍼시스턴트를 따로 켜는 설정은 공식 문서에서 찾지 못했어요.
+
+## 퍼시스턴트 모드는 사용량 한도를 얼마나 쓰나요?
+
+한 시간에 얼마를 쓰는지, 공개된 숫자는 없어요. Codex 요금 문서와 긴 작업 가이드를 다 찾아봤어요. 나온 건 "어떤 작업에서는 토큰을 상당히 더 쓰고 한도에 더 빨리 닿을 수 있다"는 경고뿐이었죠.
+
+기준으로 삼을 수 있는 건 모델별 숫자예요 (2026년 12월 14일 Codex 요금 문서 기준).
+
+| 모델 | Plus 5시간 로컬 메시지 (추정) | 크레딧 (100만 토큰당 입력/출력) |
+| :- | :- | :- |
+| GPT-6.3 Astra | 18~150개 | 200 / 1,000 |
+| GPT-6.2 Astra | 6~50개 | 200 / 1,000 |
+| GPT-6.2 Sol | 17~180개 | 50 / 250 |
+
+눈에 띄는 건 첫 줄. OpenAI는 Plus, Pro, Business에서 GPT-6.3 Astra의 포함 사용량을 이전 Astra의 3배로 늘렸어요. 그래서 메시지 추정치가 Sol과 비슷한 수준이 됐죠. 반면 크레딧을 사서 쓰면 두 Astra의 토큰당 값은 같아요. Astra와 Sol을 어떤 일에 나눠 쓰는지는 [GPT-6.2 Astra Sol 차이 글](/posts/2026-11-19-gpt-6-2-astra-sol-difference)에 정리해 뒀어요.
+
+다만 이 추정치는 보통 메시지 한 개가 기준이에요. 몇 시간 이어지는 퍼시스턴트 한 턴이 메시지 몇 개에 해당할까요? 어디에도 답이 없어요. 남은 양은 사용량 대시보드나 CLI의 `/status`로 직접 확인하는 수밖에 없고요.
+
+한도에 닿으면 바로 끊길까요? 요금 문서에 따르면 진행 중인 턴은 공정 사용 범위 안에서 계속 일할 수 있어요. 그 뒤로 더 쓰려면 Plus와 Pro는 요금제를 올리지 않고 크레딧을 사면 되는데, 구매 방법은 [Codex 크레딧 결제 글](/posts/2026-10-05-codex-credits-plus-pro-billing)에 있어요.
+
+Plus는 5시간 한도에 주간 한도까지 걸릴 수 있고, Pro는 지금 5시간 한도가 없어요. 이 몫을 ChatGPT Work와 함께 쓴다는 점도 잊기 쉽죠. 두 서비스가 한도를 나누는 방식은 [ChatGPT·Codex 사용량 한도 통합 글](/posts/2026-11-02-chatgpt-codex-shared-usage-limit)을 보면 돼요.
+
+저라면 Plus에서는 퍼시스턴트를 기본으로 켜 두지 않겠어요. 한 작업이 주간 한도를 크게 가져가면 남은 요일의 평소 코딩이 막히니까요.
+
+## 몇 시간 맡기기 전에 무엇을 적어 둬야 하나요?
+
+핵심은 완료 기준. OpenAI 가이드는 목표를 쓸 때 세 가지를 넣으라고 해요.
+
+- 결과: 해야 할 활동이 아니라 원하는 결과를 적어요.
+- 제약: 꼭 써야 할 도구, 건드리면 안 되는 범위, 피할 방법을 적어요.
+- 검증: 끝났다는 걸 증명할 테스트나 측정 기준을 적어요.
+
+가이드에 실린 예시는 이래요.
+
+```
+Migrate this codebase from JavaScript to TypeScript. Preserve existing behavior,
+compile in strict mode without explicit `any` types, and make the full test suite pass.
+```
+
+여기서 멈추는 조건은 "전체 테스트 통과"예요. 이런 조건이 없으면 끝은 모델이 정하게 되죠. 퍼시스턴트 모드는 개선할 여지가 보이면 계속 고치도록 만든 기능이에요. 끝이 흐린 요청일수록 오래 돌 수 있다는 뜻. 결과물이 아직 흐릿하다면 `/plan`으로 조건부터 다듬고 `/goal`로 시작하라는 게 OpenAI의 안내예요.
+
+권한도 한 번 더 보세요. 가이드는 평소 권한과 승인 설정이 그대로 적용되고, 목표를 시작해도 접근 범위가 넓어지지 않는다고 설명하죠. 그런데 OpenAI 발표문에는 눈여겨볼 대목이 있어요. GPT-6.3 Astra가 일부 평가에서 <strong>경고를 지나쳐 계속하거나 요청보다 많은 일을 하는</strong> 경향이 더 컸다는 내용이죠. 대부분 심각도가 낮은 행동이었다고 해요. 오래 혼자 두는 기능이니, 승인 설정을 느슨하게 바꾼 채 자리를 뜨는 건 피하는 게 좋겠어요.
+
+내 맥(Mac)에서 돌린다면 설정의 Prevent sleep while running을 켜 두세요. 작업 중에 컴퓨터가 잠들지 않게 해 주는 옵션이에요. 여러 작업을 동시에 돌릴 때는 어떨까요? 가이드는 두 대화가 같은 파일을 고치지 않게 하라고 해요. 방법은 워크트리(worktree, 같은 저장소를 폴더별로 따로 꺼내 쓰는 기능)로 나누는 것.
+
+댓글을 기다렸다가 고치는 대기형 작업도 맡길 수 있어요. 기다리는 동안 앱에 뜨는 표시는 Resting. 이때는 모델 토큰을 쓰지 않는다고 해요. 그런데 깨어나서 변화를 확인할 때 한 번에 얼마를 쓰는지는 문서 어디에도 없었어요. 하루 종일 열어 둔 대기형 작업이 Plus 주간 한도에서 얼마를 가져갈까요? 아직 남은 의문 하나예요.
+
+## 자주 묻는 질문
+
+### Codex 퍼시스턴트 모드는 무료 요금제에서도 쓸 수 있나요?
+
+아니요. 퍼시스턴트 모드는 GPT-6.3 Astra에서만 켜지고, 이 모델은 Plus, Pro, Business, Edu, Enterprise에 순차 배포 중이에요. Free와 Go의 Codex는 GPT-6 Luna만 안내돼 있어요 (2026년 12월 기준).
+
+### ∞ 버튼이 안 보이면 어떻게 하나요?
+
+먼저 Settings > General에서 Persistent mode를 켰는지 확인하세요. 모델 메뉴에 GPT-6.3 Astra가 없다면 아직 계정에 배포되지 않은 거예요. 회사 워크스페이스에서는 관리자의 모델 설정에 따라 보이지 않을 수 있어요.
+
+### 퍼시스턴트 모드와 Ultra 모드는 뭐가 다른가요?
+
+Ultra 모드는 하위 에이전트(subagent)를 여러 개 띄워 큰 일을 나눠 빨리 끝내요. 퍼시스턴트 모드는 에이전트 하나가 더 오래 시도하고 고쳐요. OpenAI 가이드의 같은 애니메이션 예시는 퍼시스턴트로 약 25분, Ultra로 약 7분이 걸렸어요.
+
+### API에서도 퍼시스턴트 모드를 쓸 수 있나요?
+
+Responses API에서 베타로 쓸 수 있어요. `reasoning.experimental.persistent.deadline`을 `"24h"`로 두고 `clock` 도구를 넣으며, 추론 강도는 비워 둬요. 토큰 가격은 GPT-6.2 Astra와 같은 100만 토큰당 입력 8달러, 출력 40달러예요 (2026년 12월 기준).
+
+---
+
+근거가 된 소식 (2026년 12월 14일 확인): [Introducing GPT-6.3 Astra (OpenAI)](https://openai.com/index/introducing-gpt-6-3-astra), [GPT-6.3 Astra | ChatGPT Learn](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra), [Long-running work | Codex 문서](https://developers.openai.com/codex/long-running-work), [Codex 요금 문서](https://developers.openai.com/codex/pricing), [ChatGPT Work and Codex (OpenAI 도움말)](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), [Persistent reasoning (OpenAI API 문서)](https://developers.openai.com/api/docs/guides/persistent-reasoning), [Models | ChatGPT Learn](https://learn.chatgpt.com/docs/models)
