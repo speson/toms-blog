@@ -1,0 +1,85 @@
+---
+title: "Claude 5.6 가격과 차이 — Opus·Sonnet 무료·Claude Code 쓰는 법"
+thumbnail: "/thumbnails/claude-opus-sonnet-5-6-price-difference.png"
+description: "2026년 12월 21일 출시된 Claude Opus 5.6과 Sonnet 5.6의 API 가격, 5.5 대비 바뀐 점, 무료 플랜과 Claude Code v2.1.354에서 쓰는 법을 2026년 12월 24일 기준 Anthropic 공식 문서로 정리했어요."
+date: "2026-12-24"
+updatedAt: "2026-12-24"
+tags: ["Claude", "Claude Code", "Anthropic", "AI API", "가격", "가이드"]
+category: "by-tom"
+subcategory: "column"
+source: "original"
+sourceUrl: ""
+tldrVerdict: "Claude Opus 5.6($4/$20)과 Sonnet 5.6($2/$10)은 5.5와 API 단가가 같아요. 일상 코딩은 Sonnet 5.6으로 쓰고, 장시간 리팩터링만 Opus 5.6에 맡기는 편이 합리적이에요."
+draft: false
+---
+
+Claude Opus 5.6과 Sonnet 5.6의 API 단가는 기존 5.5와 완전히 같아요. Opus 5.6은 입력 100만 토큰당 $4, 출력 100만 토큰당 $20예요. Sonnet 5.6은 입력 $2, 출력 $10로 절반 가격이에요.
+
+이번 업데이트에서 꼭 볼 점은 단가보다 <strong>기본 설정 변화</strong>예요. 무료 플랜 기본 모델이 Sonnet 5.6으로 바뀌었고, Claude Code도 2.1.354 버전부터 두 모델을 기본값으로 써요. API 쪽은 데이터 보관과 출력 규칙에 호환성이 깨지는 변경이 들어갔어요.
+
+이 글은 2026년 12월 24일 기준 Anthropic 공식 문서와 Claude Code 변경 이력을 보고 정리했어요. 저는 Claude 5.6 API를 직접 호출해 보지 않았어요.
+
+## Claude Opus 5.6과 Sonnet 5.6 가격은 얼마인가요?
+
+두 모델 모두 컨텍스트 창(Context window, 한 번에 읽는 최대 토큰 수)은 <strong>100만 토큰</strong>, 최대 출력은 <strong>128K 토큰</strong>이에요. 지식 기준 시점(Knowledge cutoff)은 2026년 10월로 같아요. 가격은 5.5 세대와 동결됐어요.
+
+| 항목 | Claude Opus 5.6 | Claude Sonnet 5.6 |
+| --- | --- | --- |
+| 모델 ID (Claude API) | `claude-opus-5-6` | `claude-sonnet-5-6` |
+| 입력 (100만 토큰당) | $4.00 | $2.00 |
+| 출력 (100만 토큰당) | $20.00 | $10.00 |
+| 5분 캐시 쓰기 | $5.00 | $2.50 |
+| 1시간 캐시 쓰기 | $8.00 | $4.00 |
+| 캐시 읽기 (95% 할인) | $0.20 | $0.10 |
+| Batch API (배치 처리) | 입력·출력 50% 할인 | 입력·출력 50% 할인 |
+| 응답 속도 (공식 기준) | 보통 (Moderate) | 빠름 (Fast) |
+
+프롬프트 캐싱(Prompt caching, 반복되는 앞부분을 저장해 비용을 줄이는 기능) 읽기 단가가 입력의 5%예요. Opus 5.6은 $0.20, Sonnet 5.6은 $0.10예요. 같은 코드베이스를 여러 번 읽는 에이전트 작업에서 체감 차이가 커요.
+
+구독 요금제에서 Claude Code를 쓸 때의 한도와 플랜 차이는 [Claude Code 요금제 가격 차이 글](/posts/2026-10-22-claude-code-pro-max-pricing)과 [Claude Max Ultra 차이 글](/posts/2026-11-05-claude-max-ultra-difference)에 따로 정리해 뒀어요.
+
+## Opus 5.6과 Sonnet 5.6은 뭐가 다른가요?
+
+역할이 분명하게 나뉘어요. Opus 5.6은 <strong>몇 시간씩 이어지는 자율 코딩</strong>과 대규모 리팩터링, 장애 원인 추적, 차트·다이어그램·3D 설계 이해에 초점을 맞췄어요. Sonnet 5.6은 버그 수정, 정해진 범위의 코드 생성, 보고서 초안 작성처럼 빈도가 높은 일상 작업용이에요.
+
+API로 5.5에서 옮길 때 코드가 깨질 수 있는 변경이 세 가지 있어요.
+
+- <strong>적응형 추론(Adaptive thinking) 상시 켜짐:</strong> Sonnet 5.6도 Opus 5.6처럼 적응형 추론이 항상 켜져요. API에서 추론 깊이는 `effort` 값(기본 `medium`)으로 조절해요.
+- <strong>구조화 출력과 추론 요약 변경:</strong> 두 모델 모두 구조화 출력(Structured outputs)이 스키마 일치를 보장하지 않아요. 추론 요약(Thinking summaries) 스트리밍도 중단됐어요.
+- <strong>Opus 5.6의 30일 데이터 보관 조건:</strong> Opus 5.6은 기본적으로 30일 데이터 보관이 필요해요. 별도 자격을 갖춘 제로 데이터 보관(Zero Data Retention, ZDR) 조직이 아닌데 ZDR로 호출하면 API가 <strong>400 오류</strong>를 돌려줘요.
+
+보안 정책 때문에 ZDR을 켜 둔 회사라면 Opus 5.6으로 바로 바꾸기 전에 계약 자격을 먼저 확인해야 해요. Sonnet 5.6에는 이 30일 보관 조건 안내가 붙어 있지 않아요.
+
+## 무료 플랜과 Claude Code에서는 어떻게 쓰나요?
+
+무료(Free) 플랜은 별도 설정 없이 웹·iOS·Android 앱에서 <strong>Sonnet 5.6</strong>이 기본이에요. 유료 플랜(Pro·Max 등) 사용자는 Claude 앱과 Claude Code에서 Opus 5.6과 Sonnet 5.6을 둘 다 써요.
+
+Claude Code에서는 <strong>2.1.354 버전 이상</strong>으로 업데이트하면 돼요. 이 버전부터 Opus 5.6이 기본 Opus 모델로, Sonnet 5.6이 기본 Sonnet 모델로 잡혀요.
+
+- <strong>추론 강도 조절:</strong> 클라우드 연동 최신 모델에서는 `Shift+Up`과 `Shift+Down`(Apple Terminal은 `Ctrl+X` 뒤 `=` 또는 `-`)으로 `effort` 단계를 바로 바꿀 수 있어요.
+- <strong>엔터프라이즈(Enterprise) 주의:</strong> Enterprise 조직은 출시 시점에 두 모델이 꺼져 있어요. 관리자가 `Organization settings > Models`에서 직접 켜야 해요. 따로 거부(opt out)하지 않으면 <strong>2027년 1월 5일</strong>에 조직 설정에 맞춰 자동 반영돼요.
+- <strong>클라우드 플랫폼:</strong> Claude API 외에 Amazon Bedrock(`global.anthropic.claude-opus-5-6`), Google Cloud, Microsoft Foundry에서도 쓸 수 있어요. Microsoft Foundry에서 Opus 5.6을 쓰려면 Hosted on Anthropic 호스팅 옵션이 필요해요.
+
+Claude Code에서 코드 실행 모드를 함께 쓰려는 분은 [Claude Code Code Mode 켜는 법](/posts/2026-11-16-claude-code-code-mode-how-to)을 같이 보시면 설정 흐름이 이어져요.
+
+## 저라면 Opus 5.6과 Sonnet 5.6을 어떻게 나눠 쓸까요?
+
+단가가 5.5와 같으니 기존 5.5 호출을 유지할 이유는 거의 없어요. 다만 두 모델을 한꺼번에 Opus 5.6으로 올릴 필요는 없어요.
+
+평소 PR 리뷰, 단위 테스트 추가, 명확한 버그 수정은 <strong>Sonnet 5.6</strong>이 맞아요. 속도가 빠르고 단가가 절반이라 반복 실행 부담이 적어요. 파일 수십 개를 고치는 리팩터링이나 까다로운 장애 추적만 <strong>Opus 5.6</strong>으로 넘기는 편이 효율적이에요.
+
+API 프로덕션 코드를 옮길 때는 모델 ID만 바꾸고 바로 배포하지 않는 게 안전해요. 구조화 출력 스키마 검증과 추론 요약 스트리밍 의존 코드가 없는지 먼저 확인해야 해요. Anthropic 공식 문서도 `/claude-api list what breaks moving to claude-opus-5-6` 같은 사전 점검을 먼저 권해요.
+
+## 자주 묻는 질문 (FAQ)
+
+### Claude 5.6으로 올라가면서 API 가격이 비싸졌나요?
+
+아니요. Opus 5.6($4/$20)과 Sonnet 5.6($2/$10) 모두 5.5 모델과 입력·출력 단가가 같아요. 프롬프트 캐시 읽기도 입력 단가의 5%로 같고, Batch API 50% 할인도 유지돼요.
+
+### Opus 5.6 API 호출 시 400 오류가 나면 무엇을 확인하나요?
+
+제로 데이터 보관(ZDR) 설정을 먼저 확인하세요. Opus 5.6은 기본적으로 30일 데이터 보관이 필요해요. ZDR 자격이 없는 계정이 ZDR로 호출하면 400 오류가 나요.
+
+### 회사 Enterprise 계정인데 Claude 5.6이 안 보여요. 언제 열리나요?
+
+Enterprise 계정은 기본값이 꺼짐이에요. 조직 관리자가 `Organization settings > Models`에서 바로 켤 수 있어요. 관리자가 별도로 거부하지 않으면 2027년 1월 5일에 자동 업데이트돼요.
