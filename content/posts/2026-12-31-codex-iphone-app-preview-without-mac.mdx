@@ -1,0 +1,111 @@
+---
+title: "코덱스(Codex) 아이폰 앱 미리보기 켜는 법 — 맥 없이 되는 작업과 요금제"
+thumbnail: "/thumbnails/codex-iphone-app-preview-without-mac.png"
+description: "코덱스 클라우드(Codex Cloud)에서 맥 없이 아이폰 앱을 만들고 미리보기를 여는 방법을 정리했어요. 지원 요금제, 휴대폰에서 링크를 여는 조건, 맥에서 다시 확인할 작업도 함께 다뤄요."
+date: "2026-12-31"
+updatedAt: "2026-12-31"
+tags: ["Codex", "ChatGPT", "OpenAI", "가이드", "개발도구"]
+category: "by-tom"
+subcategory: "column"
+source: "original"
+sourceUrl: ""
+tldrVerdict: "화면과 버튼 동작을 정하는 단계에서는 미리보기로 충분하고, 설치를 준비할 때는 맥이 필요해요. 마음에 드는 화면이 나오면 코드를 저장소에 남겨 두는 게 안전해요."
+draft: false
+---
+
+이제 맥 없이 아이폰 앱을 만들고 버튼을 눌러 볼 수 있어요. 코덱스 클라우드(Codex Cloud, OpenAI 서버에서 코딩하는 서비스)에서 앱 미리보기를 지원하기 시작했어요. 맥을 준비하기 전에 화면 아이디어부터 시험할 수 있다는 뜻이에요. 실제 아이폰에 설치하려면 여전히 맥이 필요해요.
+
+## 맥 없이 코덱스로 아이폰 앱을 어디까지 만들 수 있나요?
+
+브라우저에서 앱을 만들고, 버튼을 눌러 보고, 수정하는 데까지 돼요. OpenAI는 12월 28일 [개발자 커뮤니티 공지](https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446)에서 이 기능을 알렸어요. Xcode(애플의 앱 개발 프로그램)를 설치하지 않아도 돼요.
+
+<strong>미리보기 링크를 열어도 앱이 휴대폰에 설치되지는 않아요.</strong> [OpenAI 도움말](https://help.openai.com/en/articles/20001545-using-codex-cloud)에 따르면 실제 앱을 빌드하고, 서명하고, 설치하려면 Xcode가 있는 맥이 필요해요.
+
+| 하려는 작업 | 필요한 환경 |
+| :- | :- |
+| 아이폰 앱 화면과 버튼 동작 확인 | Codex Cloud 미리보기 |
+| 아이패드 앱 화면과 동작 확인 | Codex Cloud 미리보기 |
+| 실제 아이폰에 앱 빌드·서명·설치 | 맥과 Xcode |
+| 안드로이드 또는 애플워치 앱 미리보기 | Codex Cloud 미리보기에서 지원 안 함 |
+
+아이디어를 시험하다가 앱 개발을 그만둘 수도 있어요. 미리보기만으로 그 판단을 마치면 맥을 준비하지 않아도 돼요.
+
+이번에는 OpenAI 공지와 도움말, 개발자 문서를 대조했어요 (2026년 12월). 저는 이 아이폰 미리보기를 직접 켜 보지 않았어요. 아래 요청 예시도 Codex에 보내 보지 않았어요.
+
+## 코덱스 아이폰 앱 미리보기는 어떤 요금제에서 되나요?
+
+ChatGPT Plus, Pro, Business에서 Codex Cloud를 쓸 수 있는 계정이 대상이에요. OpenAI가 공개한 목록에는 Free, Go, Enterprise가 없어요. Business 같은 관리형 워크스페이스에서는 관리자가 클라우드 접근 권한을 따로 정해요.
+
+클라우드에서 Codex에 보낸 작업은 요금제의 사용량에 포함돼요. [Codex 요금 문서](https://learn.chatgpt.com/docs/pricing)는 클라우드 작업이 로컬 메시지보다 사용량을 더 많이 쓸 수 있다고 설명해요. 사용하는 모델과 작업 크기, 복잡도에 따라 달라져요.
+
+비슷한 작업이라도 드는 사용량은 서로 다를 수 있어요. 그래서 요청 문장의 길이만 보고 사용량을 예상하기는 어려워요. ChatGPT와 Codex가 한도를 나눠 쓰는 방식은 [사용량 한도 통합 글](/posts/2026-11-02-chatgpt-codex-shared-usage-limit)에서 설명했어요.
+
+한도에 닿은 뒤 추가 사용이 필요하다면 크레딧을 살 수 있는 요금제도 있어요. 가격과 환불 조건은 [Codex 크레딧 가격 안내](/posts/2026-10-05-codex-credits-plus-pro-billing)에서 볼 수 있어요.
+
+시작 전에 Settings > Usage에서 남은 사용량을 확인해 두세요. 클라우드 메뉴 자체가 안 보이면 로그인한 계정과 워크스페이스부터 확인해요.
+
+## 코덱스 아이폰 앱 미리보기는 어떻게 켜나요?
+
+Codex Cloud에서 작업을 시작하고 만들 앱과 미리보기를 함께 요청해요. 웹과 데스크톱에서는 새 대화를 연 뒤 작업 위치로 Cloud를 골라요.
+
+1. ChatGPT에 로그인하고 새 대화를 시작해요.
+2. 웹이나 데스크톱 앱에서 `Work in > Cloud`를 골라요.
+3. 환경 목록에 `Default environment`가 보이면 골라요.
+4. 원하는 앱을 설명하고 미리보기를 보여 달라고 보내요.
+
+환경은 Codex가 작업할 저장소와 개발 도구를 모아 둔 설정이에요. [클라우드 환경 문서](https://learn.chatgpt.com/docs/environments/cloud-environments)에 따르면 기본 환경에서는 저장소 없이 시작할 수 있어요. 저장소는 GitHub처럼 코드를 보관하고 변경 기록을 관리하는 곳이에요.
+
+휴대폰에서는 ChatGPT 앱의 Codex를 열어요. [모바일 문서](https://learn.chatgpt.com/docs/mobile)에 따라 `Cloud`와 환경을 선택하고 작업을 설명해요. 새 환경을 직접 만들어 게시하려면 웹이나 데스크톱에서 해야 해요.
+
+첫 요청에는 사용자가 끝까지 해 볼 동작 하나를 적는 게 좋아요. 예를 들어 장보기 앱이라면 항목을 추가하고 완료로 표시하는 동작이에요.
+
+```text
+아이폰용 장보기 메모 앱을 만들고 미리보기를 보여 줘.
+예시 목록에는 우유와 달걀을 넣어 줘.
+입력란에 적은 항목을 추가 버튼으로 목록에 넣을 수 있게 해 줘.
+목록의 항목을 누르면 완료로 표시해 줘.
+로그인 화면은 빼 줘.
+```
+
+이 예시처럼 가상의 데이터를 쓰면 개인 정보를 넣을 필요가 없어요. Codex 작업 데이터가 모델 학습에 쓰이는 조건은 [Codex 학습 끄기](/posts/2026-10-01-chatgpt-codex-data-training-off)에서 확인할 수 있어요.
+
+미리보기가 뜨면 빈 입력란에서 추가 버튼을 눌러 보세요. 그다음 항목을 하나 추가하고 완료로 바꿔 보세요. 수정할 때는 누른 버튼과 기대한 결과를 같이 적어요.
+
+```text
+삭제 버튼이 완료 버튼과 너무 가까워.
+삭제 버튼을 화면 아래쪽 오른쪽으로 옮겨 줘.
+```
+
+휴대폰에서 미리보기를 열려면 대화에 있는 비공개 링크를 눌러요. <strong>클라우드 환경을 소유한 계정</strong>으로 로그인해야 해요.
+
+## 미리보기에서 확인한 화면은 언제 맥으로 옮기나요?
+
+화면 구성과 버튼 동작이 마음에 들면 코드를 저장소에 커밋해요. 커밋은 지금까지 바꾼 코드를 버전 관리 기록에 저장하는 작업이에요. 커밋하기 전에 바뀐 파일과 테스트 결과를 검토하세요. PR(코드 변경을 반영해 달라는 요청)을 여는 방법도 있어요.
+
+<strong>이어서 고칠 때는 원래 작업을 다시 열어야 해요.</strong> 새 작업을 시작하면 작업 공간이 따로 생겨요. 이전 작업에서 커밋하지 않은 변경은 새 작업으로 가져오지 못해요.
+
+클라우드의 저장된 가상 머신 상태는 기본적으로 최대 7일 동안 복구할 수 있어요. 이 기간은 마지막 요청을 시작했거나 작업을 재개한 때부터 세요. 대화 기록을 보관하는 기간과는 달라요.
+
+출시 전 검사는 맥의 Xcode에서 이어가요. [Apple의 Xcode](https://developer.apple.com/xcode/)에서는 시뮬레이터(컴퓨터 안의 가상 기기)로 앱을 테스트할 수 있어요. 실제 기기에 연결해서 확인하는 것도 돼요.
+
+저라면 미리보기에서는 화면 이동과 버튼 위치만 정하겠어요. 미리보기에서 버리게 될 화면까지 맥에서 설치할 필요는 없어요.
+
+만들고 싶은 앱의 첫 화면에 버튼 하나만 넣어 미리보기를 요청해 보세요.
+
+## 자주 묻는 질문 (FAQ)
+
+### 아이폰만 있어도 코덱스 미리보기를 시작할 수 있나요?
+
+OpenAI 공지는 데스크톱과 모바일 모두에서 시작할 수 있다고 안내해요. 휴대폰의 Codex에서 Cloud와 쓸 수 있는 환경을 고르면 돼요. 새 환경을 직접 만들어야 한다면 웹이나 데스크톱이 필요해요.
+
+### 미리보기 링크를 친구에게 보내면 친구도 볼 수 있나요?
+
+미리보기 링크는 비공개예요. OpenAI는 클라우드 환경을 소유한 계정으로 로그인하라고 안내해요.
+
+### 코덱스에서 안드로이드 앱도 미리 볼 수 있나요?
+
+안드로이드 앱 미리보기는 지원하지 않아요. Codex Cloud 미리보기는 아이폰과 아이패드 앱 개발을 지원해요. 애플워치 앱 미리보기도 지원하지 않아요.
+
+---
+
+근거가 된 소식 (2026년 12월 31일 확인): [Build and preview iPhone apps from your iPhone (OpenAI 개발자 커뮤니티)](https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446), [Using Codex Cloud (OpenAI 도움말)](https://help.openai.com/en/articles/20001545-using-codex-cloud), [Cloud environments (OpenAI 개발자 문서)](https://learn.chatgpt.com/docs/environments/cloud-environments), [Codex on mobile (OpenAI 개발자 문서)](https://learn.chatgpt.com/docs/mobile), [Codex pricing (OpenAI 개발자 문서)](https://learn.chatgpt.com/docs/pricing), [Xcode (Apple Developer)](https://developer.apple.com/xcode/)
