@@ -53,6 +53,7 @@
    - MDX 생성 (`content/posts/YYYY-MM-DD-slug.mdx`)
    - 썸네일 생성 (실패 시 `thumbnail` 필드 생략, OG 폴백):
      `generateThumbnail({ title, description, slug, tags })`
+     - 직접 만든 썸네일은 화면 표시용 `public/thumbnails/{slug}.webp`와 공유 미리보기(OG/Twitter)용 `public/thumbnails/{slug}.png`를 함께 추가한다. PNG를 저장한 뒤 `python3 scripts/convert-thumbnails.py {slug}`를 실행하면 두 파일을 만든다. frontmatter의 `thumbnail`에는 기존처럼 PNG 경로를 적는다.
 5. 생성된 포스트 목록 표시
 6. **위키 업데이트** (자동):
    - `content/wiki/index.md` 읽어서 전체 위키 구조 파악

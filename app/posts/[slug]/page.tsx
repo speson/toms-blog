@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { getDisplayThumbnail } from "@/lib/display-thumbnail";
 import { allPosts } from "contentlayer/generated";
 import { MDXContent } from "@/components/mdx-content";
 import {
@@ -98,8 +99,9 @@ export default async function PostPage({ params }: PostPageProps) {
 
   const readingTime = calculateReadingTime(post.body.raw);
   const ogUrl = `/api/og?title=${encodeURIComponent(post.title)}&tags=${encodeURIComponent(post.tags.join(","))}`;
-  const thumbnailUrl = post.thumbnail || ogUrl;
-  const isCustomThumbnail = !!post.thumbnail;
+  const thumbnailUrl = post.thumbnail
+    ? getDisplayThumbnail(post.thumbnail)
+    : ogUrl;
   const postUrl = `${BASE_URL}/posts/${post.slug}`;
   const fullImageUrl = post.thumbnail
     ? `${BASE_URL}${post.thumbnail}`
@@ -145,7 +147,6 @@ export default async function PostPage({ params }: PostPageProps) {
                 fill
                 className="object-cover"
                 priority
-                unoptimized={!isCustomThumbnail}
               />
             </div>
             <header className="mb-12">

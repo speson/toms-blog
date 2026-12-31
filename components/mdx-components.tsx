@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import Image from "next/image";
+import { getDisplayThumbnail } from "@/lib/display-thumbnail";
 import { CodeBlock } from "./code-block";
 import { InArticleAd } from "./ad-unit";
 
@@ -81,7 +82,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
     img: ({ src, alt }) => (
       <Image
-        src={src || ""}
+        src={typeof src === "string" ? getDisplayThumbnail(src) : src || ""}
         alt={alt || ""}
         width={800}
         height={400}
