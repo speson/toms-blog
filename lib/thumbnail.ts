@@ -1,6 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import * as fs from "fs";
 import * as path from "path";
+import { execFileSync } from "child_process";
 
 export interface ThumbnailOptions {
   title: string;
@@ -86,6 +87,14 @@ export async function generateThumbnail(
 
     const filePath = path.join(thumbnailDir, `${options.slug}.png`);
     fs.writeFileSync(filePath, buffer);
+    execFileSync(
+      "python3",
+      [
+        path.join(process.cwd(), "scripts", "convert-thumbnails.py"),
+        options.slug,
+      ],
+      { stdio: "inherit" }
+    );
 
     return `/thumbnails/${options.slug}.png`;
   } catch (error) {

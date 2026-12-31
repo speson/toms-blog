@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { getDisplayThumbnail } from "@/lib/display-thumbnail";
 import type { Post } from "contentlayer/generated";
 import { formatDate } from "@/lib/posts";
 
@@ -9,7 +10,9 @@ interface PostCardProps {
 
 export function PostCard({ post }: PostCardProps) {
   const ogUrl = `/api/og?title=${encodeURIComponent(post.title)}&tags=${encodeURIComponent(post.tags.join(","))}`;
-  const thumbnailUrl = post.thumbnail || ogUrl;
+  const thumbnailUrl = post.thumbnail
+    ? getDisplayThumbnail(post.thumbnail)
+    : ogUrl;
   const isCustomThumbnail = !!post.thumbnail;
 
   return (
@@ -25,7 +28,6 @@ export function PostCard({ post }: PostCardProps) {
             fill
             className={isCustomThumbnail ? "object-cover" : "object-contain"}
             sizes="(max-width: 640px) 100vw, 288px"
-            unoptimized={!isCustomThumbnail}
           />
         </div>
         <div className="flex flex-1 flex-col justify-between p-4 sm:p-0">
